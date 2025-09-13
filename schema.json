@@ -1,0 +1,4472 @@
+const ApiVersion = {
+  "name": "ApiVersion",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "displayName": "String",
+    "handle": "String",
+    "supported": "Boolean"
+  },
+  "implementsNode": false
+};
+
+const ApplePayWalletContentInput = {
+  "name": "ApplePayWalletContentInput",
+  "kind": "INPUT_OBJECT",
+  "inputFieldBaseTypes": {
+    "billingAddress": "MailingAddressInput",
+    "data": "String",
+    "header": "ApplePayWalletHeaderInput",
+    "lastDigits": "String",
+    "signature": "String",
+    "version": "String"
+  }
+};
+
+const ApplePayWalletHeaderInput = {
+  "name": "ApplePayWalletHeaderInput",
+  "kind": "INPUT_OBJECT",
+  "inputFieldBaseTypes": {
+    "applicationData": "String",
+    "ephemeralPublicKey": "String",
+    "publicKeyHash": "String",
+    "transactionId": "String"
+  }
+};
+
+const AppliedGiftCard = {
+  "name": "AppliedGiftCard",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "amountUsed": "MoneyV2",
+    "amountUsedV2": "MoneyV2",
+    "balance": "MoneyV2",
+    "balanceV2": "MoneyV2",
+    "id": "ID",
+    "lastCharacters": "String",
+    "presentmentAmountUsed": "MoneyV2"
+  },
+  "implementsNode": true
+};
+
+const Article = {
+  "name": "Article",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "author": "ArticleAuthor",
+    "authorV2": "ArticleAuthor",
+    "blog": "Blog",
+    "comments": "CommentConnection",
+    "content": "String",
+    "contentHtml": "HTML",
+    "excerpt": "String",
+    "excerptHtml": "HTML",
+    "handle": "String",
+    "id": "ID",
+    "image": "Image",
+    "metafield": "Metafield",
+    "metafields": "Metafield",
+    "onlineStoreUrl": "URL",
+    "publishedAt": "DateTime",
+    "seo": "SEO",
+    "tags": "String",
+    "title": "String",
+    "trackingParameters": "String"
+  },
+  "implementsNode": true
+};
+
+const ArticleAuthor = {
+  "name": "ArticleAuthor",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "bio": "String",
+    "email": "String",
+    "firstName": "String",
+    "lastName": "String",
+    "name": "String"
+  },
+  "implementsNode": false
+};
+
+const ArticleConnection = {
+  "name": "ArticleConnection",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "edges": "ArticleEdge",
+    "nodes": "Article",
+    "pageInfo": "PageInfo"
+  },
+  "implementsNode": false
+};
+
+const ArticleEdge = {
+  "name": "ArticleEdge",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "cursor": "String",
+    "node": "Article"
+  },
+  "implementsNode": false
+};
+
+const ArticleSortKeys = {
+  "name": "ArticleSortKeys",
+  "kind": "ENUM"
+};
+
+const Attribute = {
+  "name": "Attribute",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "key": "String",
+    "value": "String"
+  },
+  "implementsNode": false
+};
+
+const AttributeInput = {
+  "name": "AttributeInput",
+  "kind": "INPUT_OBJECT",
+  "inputFieldBaseTypes": {
+    "key": "String",
+    "value": "String"
+  }
+};
+
+const AutomaticDiscountApplication = {
+  "name": "AutomaticDiscountApplication",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "allocationMethod": "DiscountApplicationAllocationMethod",
+    "targetSelection": "DiscountApplicationTargetSelection",
+    "targetType": "DiscountApplicationTargetType",
+    "title": "String",
+    "value": "PricingValue"
+  },
+  "implementsNode": false
+};
+
+const AvailableShippingRates = {
+  "name": "AvailableShippingRates",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "ready": "Boolean",
+    "shippingRates": "ShippingRate"
+  },
+  "implementsNode": false
+};
+
+const BaseCartLine = {
+  "name": "BaseCartLine",
+  "kind": "INTERFACE",
+  "fieldBaseTypes": {
+    "attribute": "Attribute",
+    "attributes": "Attribute",
+    "cost": "CartLineCost",
+    "discountAllocations": "CartDiscountAllocation",
+    "estimatedCost": "CartLineEstimatedCost",
+    "id": "ID",
+    "merchandise": "Merchandise",
+    "quantity": "Int",
+    "sellingPlanAllocation": "SellingPlanAllocation"
+  },
+  "possibleTypes": ["CartLine", "ComponentizableCartLine"]
+};
+
+const BaseCartLineConnection = {
+  "name": "BaseCartLineConnection",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "edges": "BaseCartLineEdge",
+    "nodes": "BaseCartLine",
+    "pageInfo": "PageInfo"
+  },
+  "implementsNode": false
+};
+
+const BaseCartLineEdge = {
+  "name": "BaseCartLineEdge",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "cursor": "String",
+    "node": "BaseCartLine"
+  },
+  "implementsNode": false
+};
+
+const Blog = {
+  "name": "Blog",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "articleByHandle": "Article",
+    "articles": "ArticleConnection",
+    "authors": "ArticleAuthor",
+    "handle": "String",
+    "id": "ID",
+    "metafield": "Metafield",
+    "metafields": "Metafield",
+    "onlineStoreUrl": "URL",
+    "seo": "SEO",
+    "title": "String"
+  },
+  "implementsNode": true
+};
+
+const BlogConnection = {
+  "name": "BlogConnection",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "edges": "BlogEdge",
+    "nodes": "Blog",
+    "pageInfo": "PageInfo"
+  },
+  "implementsNode": false
+};
+
+const BlogEdge = {
+  "name": "BlogEdge",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "cursor": "String",
+    "node": "Blog"
+  },
+  "implementsNode": false
+};
+
+const BlogSortKeys = {
+  "name": "BlogSortKeys",
+  "kind": "ENUM"
+};
+
+const Boolean = {
+  "name": "Boolean",
+  "kind": "SCALAR"
+};
+
+const Brand = {
+  "name": "Brand",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "colors": "BrandColors",
+    "coverImage": "MediaImage",
+    "logo": "MediaImage",
+    "shortDescription": "String",
+    "slogan": "String",
+    "squareLogo": "MediaImage"
+  },
+  "implementsNode": false
+};
+
+const BrandColorGroup = {
+  "name": "BrandColorGroup",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "background": "Color",
+    "foreground": "Color"
+  },
+  "implementsNode": false
+};
+
+const BrandColors = {
+  "name": "BrandColors",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "primary": "BrandColorGroup",
+    "secondary": "BrandColorGroup"
+  },
+  "implementsNode": false
+};
+
+const BuyerInput = {
+  "name": "BuyerInput",
+  "kind": "INPUT_OBJECT",
+  "inputFieldBaseTypes": {
+    "customerAccessToken": "String",
+    "companyLocationId": "ID"
+  }
+};
+
+const CardBrand = {
+  "name": "CardBrand",
+  "kind": "ENUM"
+};
+
+const Cart = {
+  "name": "Cart",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "attribute": "Attribute",
+    "attributes": "Attribute",
+    "buyerIdentity": "CartBuyerIdentity",
+    "checkoutUrl": "URL",
+    "cost": "CartCost",
+    "createdAt": "DateTime",
+    "deliveryGroups": "CartDeliveryGroupConnection",
+    "discountAllocations": "CartDiscountAllocation",
+    "discountCodes": "CartDiscountCode",
+    "estimatedCost": "CartEstimatedCost",
+    "id": "ID",
+    "lines": "BaseCartLineConnection",
+    "metafield": "Metafield",
+    "metafields": "Metafield",
+    "note": "String",
+    "totalQuantity": "Int",
+    "updatedAt": "DateTime"
+  },
+  "implementsNode": true
+};
+
+const CartAttributesUpdatePayload = {
+  "name": "CartAttributesUpdatePayload",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "cart": "Cart",
+    "userErrors": "CartUserError"
+  },
+  "implementsNode": false
+};
+
+const CartAutomaticDiscountAllocation = {
+  "name": "CartAutomaticDiscountAllocation",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "discountedAmount": "MoneyV2",
+    "title": "String"
+  },
+  "implementsNode": false
+};
+
+const CartBuyerIdentity = {
+  "name": "CartBuyerIdentity",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "countryCode": "CountryCode",
+    "customer": "Customer",
+    "deliveryAddressPreferences": "DeliveryAddress",
+    "email": "String",
+    "phone": "String",
+    "preferences": "CartPreferences",
+    "purchasingCompany": "PurchasingCompany",
+    "walletPreferences": "String"
+  },
+  "implementsNode": false
+};
+
+const CartBuyerIdentityInput = {
+  "name": "CartBuyerIdentityInput",
+  "kind": "INPUT_OBJECT",
+  "inputFieldBaseTypes": {
+    "email": "String",
+    "phone": "String",
+    "companyLocationId": "ID",
+    "countryCode": "CountryCode",
+    "customerAccessToken": "String",
+    "preferences": "CartPreferencesInput"
+  }
+};
+
+const CartBuyerIdentityUpdatePayload = {
+  "name": "CartBuyerIdentityUpdatePayload",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "cart": "Cart",
+    "userErrors": "CartUserError"
+  },
+  "implementsNode": false
+};
+
+const CartCardSource = {
+  "name": "CartCardSource",
+  "kind": "ENUM"
+};
+
+const CartCodeDiscountAllocation = {
+  "name": "CartCodeDiscountAllocation",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "code": "String",
+    "discountedAmount": "MoneyV2"
+  },
+  "implementsNode": false
+};
+
+const CartCompletionAction = {
+  "name": "CartCompletionAction",
+  "kind": "UNION"
+};
+
+const CartCompletionActionRequired = {
+  "name": "CartCompletionActionRequired",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "action": "CartCompletionAction",
+    "id": "String"
+  },
+  "implementsNode": false
+};
+
+const CartCompletionAttemptResult = {
+  "name": "CartCompletionAttemptResult",
+  "kind": "UNION"
+};
+
+const CartCompletionFailed = {
+  "name": "CartCompletionFailed",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "errors": "CompletionError",
+    "id": "String"
+  },
+  "implementsNode": false
+};
+
+const CartCompletionProcessing = {
+  "name": "CartCompletionProcessing",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "id": "String",
+    "pollDelay": "Int"
+  },
+  "implementsNode": false
+};
+
+const CartCompletionSuccess = {
+  "name": "CartCompletionSuccess",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "completedAt": "DateTime",
+    "id": "String",
+    "orderId": "ID",
+    "orderUrl": "URL"
+  },
+  "implementsNode": false
+};
+
+const CartCost = {
+  "name": "CartCost",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "checkoutChargeAmount": "MoneyV2",
+    "subtotalAmount": "MoneyV2",
+    "subtotalAmountEstimated": "Boolean",
+    "totalAmount": "MoneyV2",
+    "totalAmountEstimated": "Boolean",
+    "totalDutyAmount": "MoneyV2",
+    "totalDutyAmountEstimated": "Boolean",
+    "totalTaxAmount": "MoneyV2",
+    "totalTaxAmountEstimated": "Boolean"
+  },
+  "implementsNode": false
+};
+
+const CartCreatePayload = {
+  "name": "CartCreatePayload",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "cart": "Cart",
+    "userErrors": "CartUserError"
+  },
+  "implementsNode": false
+};
+
+const CartCustomDiscountAllocation = {
+  "name": "CartCustomDiscountAllocation",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "discountedAmount": "MoneyV2",
+    "title": "String"
+  },
+  "implementsNode": false
+};
+
+const CartDeliveryCoordinatesPreference = {
+  "name": "CartDeliveryCoordinatesPreference",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "countryCode": "CountryCode",
+    "latitude": "Float",
+    "longitude": "Float"
+  },
+  "implementsNode": false
+};
+
+const CartDeliveryCoordinatesPreferenceInput = {
+  "name": "CartDeliveryCoordinatesPreferenceInput",
+  "kind": "INPUT_OBJECT",
+  "inputFieldBaseTypes": {
+    "latitude": "Float",
+    "longitude": "Float",
+    "countryCode": "CountryCode"
+  }
+};
+
+const CartDeliveryGroup = {
+  "name": "CartDeliveryGroup",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "cartLines": "BaseCartLineConnection",
+    "deliveryAddress": "MailingAddress",
+    "deliveryOptions": "CartDeliveryOption",
+    "groupType": "CartDeliveryGroupType",
+    "id": "ID",
+    "selectedDeliveryOption": "CartDeliveryOption"
+  },
+  "implementsNode": false
+};
+
+const CartDeliveryGroupConnection = {
+  "name": "CartDeliveryGroupConnection",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "edges": "CartDeliveryGroupEdge",
+    "nodes": "CartDeliveryGroup",
+    "pageInfo": "PageInfo"
+  },
+  "implementsNode": false
+};
+
+const CartDeliveryGroupEdge = {
+  "name": "CartDeliveryGroupEdge",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "cursor": "String",
+    "node": "CartDeliveryGroup"
+  },
+  "implementsNode": false
+};
+
+const CartDeliveryGroupType = {
+  "name": "CartDeliveryGroupType",
+  "kind": "ENUM"
+};
+
+const CartDeliveryOption = {
+  "name": "CartDeliveryOption",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "code": "String",
+    "deliveryMethodType": "DeliveryMethodType",
+    "description": "String",
+    "estimatedCost": "MoneyV2",
+    "handle": "String",
+    "title": "String"
+  },
+  "implementsNode": false
+};
+
+const CartDeliveryPreference = {
+  "name": "CartDeliveryPreference",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "coordinates": "CartDeliveryCoordinatesPreference",
+    "deliveryMethod": "PreferenceDeliveryMethodType",
+    "pickupHandle": "String"
+  },
+  "implementsNode": false
+};
+
+const CartDeliveryPreferenceInput = {
+  "name": "CartDeliveryPreferenceInput",
+  "kind": "INPUT_OBJECT",
+  "inputFieldBaseTypes": {
+    "deliveryMethod": "PreferenceDeliveryMethodType",
+    "pickupHandle": "String",
+    "coordinates": "CartDeliveryCoordinatesPreferenceInput"
+  }
+};
+
+const CartDirectPaymentMethodInput = {
+  "name": "CartDirectPaymentMethodInput",
+  "kind": "INPUT_OBJECT",
+  "inputFieldBaseTypes": {
+    "billingAddress": "MailingAddressInput",
+    "sessionId": "String",
+    "cardSource": "CartCardSource"
+  }
+};
+
+const CartDiscountAllocation = {
+  "name": "CartDiscountAllocation",
+  "kind": "INTERFACE",
+  "fieldBaseTypes": {
+    "discountedAmount": "MoneyV2"
+  },
+  "possibleTypes": ["CartAutomaticDiscountAllocation", "CartCodeDiscountAllocation", "CartCustomDiscountAllocation"]
+};
+
+const CartDiscountCode = {
+  "name": "CartDiscountCode",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "applicable": "Boolean",
+    "code": "String"
+  },
+  "implementsNode": false
+};
+
+const CartDiscountCodesUpdatePayload = {
+  "name": "CartDiscountCodesUpdatePayload",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "cart": "Cart",
+    "userErrors": "CartUserError"
+  },
+  "implementsNode": false
+};
+
+const CartErrorCode = {
+  "name": "CartErrorCode",
+  "kind": "ENUM"
+};
+
+const CartEstimatedCost = {
+  "name": "CartEstimatedCost",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "checkoutChargeAmount": "MoneyV2",
+    "subtotalAmount": "MoneyV2",
+    "totalAmount": "MoneyV2",
+    "totalDutyAmount": "MoneyV2",
+    "totalTaxAmount": "MoneyV2"
+  },
+  "implementsNode": false
+};
+
+const CartFreePaymentMethodInput = {
+  "name": "CartFreePaymentMethodInput",
+  "kind": "INPUT_OBJECT",
+  "inputFieldBaseTypes": {
+    "billingAddress": "MailingAddressInput"
+  }
+};
+
+const CartInput = {
+  "name": "CartInput",
+  "kind": "INPUT_OBJECT",
+  "inputFieldBaseTypes": {
+    "attributes": "AttributeInput",
+    "lines": "CartLineInput",
+    "discountCodes": "String",
+    "note": "String",
+    "buyerIdentity": "CartBuyerIdentityInput",
+    "metafields": "CartInputMetafieldInput"
+  }
+};
+
+const CartInputMetafieldInput = {
+  "name": "CartInputMetafieldInput",
+  "kind": "INPUT_OBJECT",
+  "inputFieldBaseTypes": {
+    "key": "String",
+    "value": "String",
+    "type": "String"
+  }
+};
+
+const CartLine = {
+  "name": "CartLine",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "attribute": "Attribute",
+    "attributes": "Attribute",
+    "cost": "CartLineCost",
+    "discountAllocations": "CartDiscountAllocation",
+    "estimatedCost": "CartLineEstimatedCost",
+    "id": "ID",
+    "merchandise": "Merchandise",
+    "quantity": "Int",
+    "sellingPlanAllocation": "SellingPlanAllocation"
+  },
+  "implementsNode": true
+};
+
+const CartLineCost = {
+  "name": "CartLineCost",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "amountPerQuantity": "MoneyV2",
+    "compareAtAmountPerQuantity": "MoneyV2",
+    "subtotalAmount": "MoneyV2",
+    "totalAmount": "MoneyV2"
+  },
+  "implementsNode": false
+};
+
+const CartLineEstimatedCost = {
+  "name": "CartLineEstimatedCost",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "amount": "MoneyV2",
+    "compareAtAmount": "MoneyV2",
+    "subtotalAmount": "MoneyV2",
+    "totalAmount": "MoneyV2"
+  },
+  "implementsNode": false
+};
+
+const CartLineInput = {
+  "name": "CartLineInput",
+  "kind": "INPUT_OBJECT",
+  "inputFieldBaseTypes": {
+    "attributes": "AttributeInput",
+    "quantity": "Int",
+    "merchandiseId": "ID",
+    "sellingPlanId": "ID"
+  }
+};
+
+const CartLineUpdateInput = {
+  "name": "CartLineUpdateInput",
+  "kind": "INPUT_OBJECT",
+  "inputFieldBaseTypes": {
+    "id": "ID",
+    "quantity": "Int",
+    "merchandiseId": "ID",
+    "attributes": "AttributeInput",
+    "sellingPlanId": "ID"
+  }
+};
+
+const CartLinesAddPayload = {
+  "name": "CartLinesAddPayload",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "cart": "Cart",
+    "userErrors": "CartUserError"
+  },
+  "implementsNode": false
+};
+
+const CartLinesRemovePayload = {
+  "name": "CartLinesRemovePayload",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "cart": "Cart",
+    "userErrors": "CartUserError"
+  },
+  "implementsNode": false
+};
+
+const CartLinesUpdatePayload = {
+  "name": "CartLinesUpdatePayload",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "cart": "Cart",
+    "userErrors": "CartUserError"
+  },
+  "implementsNode": false
+};
+
+const CartMetafieldDeleteInput = {
+  "name": "CartMetafieldDeleteInput",
+  "kind": "INPUT_OBJECT",
+  "inputFieldBaseTypes": {
+    "ownerId": "ID",
+    "key": "String"
+  }
+};
+
+const CartMetafieldDeletePayload = {
+  "name": "CartMetafieldDeletePayload",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "deletedId": "ID",
+    "userErrors": "MetafieldDeleteUserError"
+  },
+  "implementsNode": false
+};
+
+const CartMetafieldsSetInput = {
+  "name": "CartMetafieldsSetInput",
+  "kind": "INPUT_OBJECT",
+  "inputFieldBaseTypes": {
+    "ownerId": "ID",
+    "key": "String",
+    "value": "String",
+    "type": "String"
+  }
+};
+
+const CartMetafieldsSetPayload = {
+  "name": "CartMetafieldsSetPayload",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "metafields": "Metafield",
+    "userErrors": "MetafieldsSetUserError"
+  },
+  "implementsNode": false
+};
+
+const CartNoteUpdatePayload = {
+  "name": "CartNoteUpdatePayload",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "cart": "Cart",
+    "userErrors": "CartUserError"
+  },
+  "implementsNode": false
+};
+
+const CartPaymentInput = {
+  "name": "CartPaymentInput",
+  "kind": "INPUT_OBJECT",
+  "inputFieldBaseTypes": {
+    "amount": "MoneyInput",
+    "sourceIdentifier": "String",
+    "freePaymentMethod": "CartFreePaymentMethodInput",
+    "directPaymentMethod": "CartDirectPaymentMethodInput",
+    "walletPaymentMethod": "CartWalletPaymentMethodInput"
+  }
+};
+
+const CartPaymentUpdatePayload = {
+  "name": "CartPaymentUpdatePayload",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "cart": "Cart",
+    "userErrors": "CartUserError"
+  },
+  "implementsNode": false
+};
+
+const CartPreferences = {
+  "name": "CartPreferences",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "delivery": "CartDeliveryPreference",
+    "wallet": "String"
+  },
+  "implementsNode": false
+};
+
+const CartPreferencesInput = {
+  "name": "CartPreferencesInput",
+  "kind": "INPUT_OBJECT",
+  "inputFieldBaseTypes": {
+    "delivery": "CartDeliveryPreferenceInput",
+    "wallet": "String"
+  }
+};
+
+const CartSelectedDeliveryOptionInput = {
+  "name": "CartSelectedDeliveryOptionInput",
+  "kind": "INPUT_OBJECT",
+  "inputFieldBaseTypes": {
+    "deliveryGroupId": "ID",
+    "deliveryOptionHandle": "String"
+  }
+};
+
+const CartSelectedDeliveryOptionsUpdatePayload = {
+  "name": "CartSelectedDeliveryOptionsUpdatePayload",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "cart": "Cart",
+    "userErrors": "CartUserError"
+  },
+  "implementsNode": false
+};
+
+const CartSubmitForCompletionPayload = {
+  "name": "CartSubmitForCompletionPayload",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "result": "CartSubmitForCompletionResult",
+    "userErrors": "CartUserError"
+  },
+  "implementsNode": false
+};
+
+const CartSubmitForCompletionResult = {
+  "name": "CartSubmitForCompletionResult",
+  "kind": "UNION"
+};
+
+const CartUserError = {
+  "name": "CartUserError",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "code": "CartErrorCode",
+    "field": "String",
+    "message": "String"
+  },
+  "implementsNode": false
+};
+
+const CartWalletPaymentMethodInput = {
+  "name": "CartWalletPaymentMethodInput",
+  "kind": "INPUT_OBJECT",
+  "inputFieldBaseTypes": {
+    "applePayWalletContent": "ApplePayWalletContentInput",
+    "shopPayWalletContent": "ShopPayWalletContentInput"
+  }
+};
+
+const Checkout = {
+  "name": "Checkout",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "appliedGiftCards": "AppliedGiftCard",
+    "availableShippingRates": "AvailableShippingRates",
+    "buyerIdentity": "CheckoutBuyerIdentity",
+    "completedAt": "DateTime",
+    "createdAt": "DateTime",
+    "currencyCode": "CurrencyCode",
+    "customAttributes": "Attribute",
+    "discountApplications": "DiscountApplicationConnection",
+    "email": "String",
+    "id": "ID",
+    "lineItems": "CheckoutLineItemConnection",
+    "lineItemsSubtotalPrice": "MoneyV2",
+    "note": "String",
+    "order": "Order",
+    "orderStatusUrl": "URL",
+    "paymentDue": "MoneyV2",
+    "paymentDueV2": "MoneyV2",
+    "ready": "Boolean",
+    "requiresShipping": "Boolean",
+    "shippingAddress": "MailingAddress",
+    "shippingDiscountAllocations": "DiscountAllocation",
+    "shippingLine": "ShippingRate",
+    "subtotalPrice": "MoneyV2",
+    "subtotalPriceV2": "MoneyV2",
+    "taxExempt": "Boolean",
+    "taxesIncluded": "Boolean",
+    "totalDuties": "MoneyV2",
+    "totalPrice": "MoneyV2",
+    "totalPriceV2": "MoneyV2",
+    "totalTax": "MoneyV2",
+    "totalTaxV2": "MoneyV2",
+    "updatedAt": "DateTime",
+    "webUrl": "URL"
+  },
+  "implementsNode": true
+};
+
+const CheckoutAttributesUpdateV2Input = {
+  "name": "CheckoutAttributesUpdateV2Input",
+  "kind": "INPUT_OBJECT",
+  "inputFieldBaseTypes": {
+    "note": "String",
+    "customAttributes": "AttributeInput",
+    "allowPartialAddresses": "Boolean"
+  }
+};
+
+const CheckoutAttributesUpdateV2Payload = {
+  "name": "CheckoutAttributesUpdateV2Payload",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "checkout": "Checkout",
+    "checkoutUserErrors": "CheckoutUserError",
+    "userErrors": "UserError"
+  },
+  "implementsNode": false
+};
+
+const CheckoutBuyerIdentity = {
+  "name": "CheckoutBuyerIdentity",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "countryCode": "CountryCode"
+  },
+  "implementsNode": false
+};
+
+const CheckoutBuyerIdentityInput = {
+  "name": "CheckoutBuyerIdentityInput",
+  "kind": "INPUT_OBJECT",
+  "inputFieldBaseTypes": {
+    "countryCode": "CountryCode"
+  }
+};
+
+const CheckoutCompleteFreePayload = {
+  "name": "CheckoutCompleteFreePayload",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "checkout": "Checkout",
+    "checkoutUserErrors": "CheckoutUserError",
+    "userErrors": "UserError"
+  },
+  "implementsNode": false
+};
+
+const CheckoutCompleteWithCreditCardV2Payload = {
+  "name": "CheckoutCompleteWithCreditCardV2Payload",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "checkout": "Checkout",
+    "checkoutUserErrors": "CheckoutUserError",
+    "payment": "Payment",
+    "userErrors": "UserError"
+  },
+  "implementsNode": false
+};
+
+const CheckoutCompleteWithTokenizedPaymentV3Payload = {
+  "name": "CheckoutCompleteWithTokenizedPaymentV3Payload",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "checkout": "Checkout",
+    "checkoutUserErrors": "CheckoutUserError",
+    "payment": "Payment",
+    "userErrors": "UserError"
+  },
+  "implementsNode": false
+};
+
+const CheckoutCreateInput = {
+  "name": "CheckoutCreateInput",
+  "kind": "INPUT_OBJECT",
+  "inputFieldBaseTypes": {
+    "email": "String",
+    "lineItems": "CheckoutLineItemInput",
+    "shippingAddress": "MailingAddressInput",
+    "note": "String",
+    "customAttributes": "AttributeInput",
+    "allowPartialAddresses": "Boolean",
+    "buyerIdentity": "CheckoutBuyerIdentityInput"
+  }
+};
+
+const CheckoutCreatePayload = {
+  "name": "CheckoutCreatePayload",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "checkout": "Checkout",
+    "checkoutUserErrors": "CheckoutUserError",
+    "queueToken": "String",
+    "userErrors": "UserError"
+  },
+  "implementsNode": false
+};
+
+const CheckoutCustomerAssociateV2Payload = {
+  "name": "CheckoutCustomerAssociateV2Payload",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "checkout": "Checkout",
+    "checkoutUserErrors": "CheckoutUserError",
+    "customer": "Customer",
+    "userErrors": "UserError"
+  },
+  "implementsNode": false
+};
+
+const CheckoutCustomerDisassociateV2Payload = {
+  "name": "CheckoutCustomerDisassociateV2Payload",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "checkout": "Checkout",
+    "checkoutUserErrors": "CheckoutUserError",
+    "userErrors": "UserError"
+  },
+  "implementsNode": false
+};
+
+const CheckoutDiscountCodeApplyV2Payload = {
+  "name": "CheckoutDiscountCodeApplyV2Payload",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "checkout": "Checkout",
+    "checkoutUserErrors": "CheckoutUserError",
+    "userErrors": "UserError"
+  },
+  "implementsNode": false
+};
+
+const CheckoutDiscountCodeRemovePayload = {
+  "name": "CheckoutDiscountCodeRemovePayload",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "checkout": "Checkout",
+    "checkoutUserErrors": "CheckoutUserError",
+    "userErrors": "UserError"
+  },
+  "implementsNode": false
+};
+
+const CheckoutEmailUpdateV2Payload = {
+  "name": "CheckoutEmailUpdateV2Payload",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "checkout": "Checkout",
+    "checkoutUserErrors": "CheckoutUserError",
+    "userErrors": "UserError"
+  },
+  "implementsNode": false
+};
+
+const CheckoutErrorCode = {
+  "name": "CheckoutErrorCode",
+  "kind": "ENUM"
+};
+
+const CheckoutGiftCardRemoveV2Payload = {
+  "name": "CheckoutGiftCardRemoveV2Payload",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "checkout": "Checkout",
+    "checkoutUserErrors": "CheckoutUserError",
+    "userErrors": "UserError"
+  },
+  "implementsNode": false
+};
+
+const CheckoutGiftCardsAppendPayload = {
+  "name": "CheckoutGiftCardsAppendPayload",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "checkout": "Checkout",
+    "checkoutUserErrors": "CheckoutUserError",
+    "userErrors": "UserError"
+  },
+  "implementsNode": false
+};
+
+const CheckoutLineItem = {
+  "name": "CheckoutLineItem",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "customAttributes": "Attribute",
+    "discountAllocations": "DiscountAllocation",
+    "id": "ID",
+    "quantity": "Int",
+    "title": "String",
+    "unitPrice": "MoneyV2",
+    "variant": "ProductVariant"
+  },
+  "implementsNode": true
+};
+
+const CheckoutLineItemConnection = {
+  "name": "CheckoutLineItemConnection",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "edges": "CheckoutLineItemEdge",
+    "nodes": "CheckoutLineItem",
+    "pageInfo": "PageInfo"
+  },
+  "implementsNode": false
+};
+
+const CheckoutLineItemEdge = {
+  "name": "CheckoutLineItemEdge",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "cursor": "String",
+    "node": "CheckoutLineItem"
+  },
+  "implementsNode": false
+};
+
+const CheckoutLineItemInput = {
+  "name": "CheckoutLineItemInput",
+  "kind": "INPUT_OBJECT",
+  "inputFieldBaseTypes": {
+    "customAttributes": "AttributeInput",
+    "quantity": "Int",
+    "variantId": "ID"
+  }
+};
+
+const CheckoutLineItemUpdateInput = {
+  "name": "CheckoutLineItemUpdateInput",
+  "kind": "INPUT_OBJECT",
+  "inputFieldBaseTypes": {
+    "id": "ID",
+    "variantId": "ID",
+    "quantity": "Int",
+    "customAttributes": "AttributeInput"
+  }
+};
+
+const CheckoutLineItemsAddPayload = {
+  "name": "CheckoutLineItemsAddPayload",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "checkout": "Checkout",
+    "checkoutUserErrors": "CheckoutUserError",
+    "userErrors": "UserError"
+  },
+  "implementsNode": false
+};
+
+const CheckoutLineItemsRemovePayload = {
+  "name": "CheckoutLineItemsRemovePayload",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "checkout": "Checkout",
+    "checkoutUserErrors": "CheckoutUserError",
+    "userErrors": "UserError"
+  },
+  "implementsNode": false
+};
+
+const CheckoutLineItemsReplacePayload = {
+  "name": "CheckoutLineItemsReplacePayload",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "checkout": "Checkout",
+    "userErrors": "CheckoutUserError"
+  },
+  "implementsNode": false
+};
+
+const CheckoutLineItemsUpdatePayload = {
+  "name": "CheckoutLineItemsUpdatePayload",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "checkout": "Checkout",
+    "checkoutUserErrors": "CheckoutUserError",
+    "userErrors": "UserError"
+  },
+  "implementsNode": false
+};
+
+const CheckoutShippingAddressUpdateV2Payload = {
+  "name": "CheckoutShippingAddressUpdateV2Payload",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "checkout": "Checkout",
+    "checkoutUserErrors": "CheckoutUserError",
+    "userErrors": "UserError"
+  },
+  "implementsNode": false
+};
+
+const CheckoutShippingLineUpdatePayload = {
+  "name": "CheckoutShippingLineUpdatePayload",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "checkout": "Checkout",
+    "checkoutUserErrors": "CheckoutUserError",
+    "userErrors": "UserError"
+  },
+  "implementsNode": false
+};
+
+const CheckoutUserError = {
+  "name": "CheckoutUserError",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "code": "CheckoutErrorCode",
+    "field": "String",
+    "message": "String"
+  },
+  "implementsNode": false
+};
+
+const Collection = {
+  "name": "Collection",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "description": "String",
+    "descriptionHtml": "HTML",
+    "handle": "String",
+    "id": "ID",
+    "image": "Image",
+    "metafield": "Metafield",
+    "metafields": "Metafield",
+    "onlineStoreUrl": "URL",
+    "products": "ProductConnection",
+    "seo": "SEO",
+    "title": "String",
+    "trackingParameters": "String",
+    "updatedAt": "DateTime"
+  },
+  "implementsNode": true
+};
+
+const CollectionConnection = {
+  "name": "CollectionConnection",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "edges": "CollectionEdge",
+    "nodes": "Collection",
+    "pageInfo": "PageInfo",
+    "totalCount": "UnsignedInt64"
+  },
+  "implementsNode": false
+};
+
+const CollectionEdge = {
+  "name": "CollectionEdge",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "cursor": "String",
+    "node": "Collection"
+  },
+  "implementsNode": false
+};
+
+const CollectionSortKeys = {
+  "name": "CollectionSortKeys",
+  "kind": "ENUM"
+};
+
+const Color = {
+  "name": "Color",
+  "kind": "SCALAR"
+};
+
+const Comment = {
+  "name": "Comment",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "author": "CommentAuthor",
+    "content": "String",
+    "contentHtml": "HTML",
+    "id": "ID"
+  },
+  "implementsNode": true
+};
+
+const CommentAuthor = {
+  "name": "CommentAuthor",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "email": "String",
+    "name": "String"
+  },
+  "implementsNode": false
+};
+
+const CommentConnection = {
+  "name": "CommentConnection",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "edges": "CommentEdge",
+    "nodes": "Comment",
+    "pageInfo": "PageInfo"
+  },
+  "implementsNode": false
+};
+
+const CommentEdge = {
+  "name": "CommentEdge",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "cursor": "String",
+    "node": "Comment"
+  },
+  "implementsNode": false
+};
+
+const Company = {
+  "name": "Company",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "createdAt": "DateTime",
+    "externalId": "String",
+    "id": "ID",
+    "metafield": "Metafield",
+    "metafields": "Metafield",
+    "name": "String",
+    "updatedAt": "DateTime"
+  },
+  "implementsNode": true
+};
+
+const CompanyContact = {
+  "name": "CompanyContact",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "createdAt": "DateTime",
+    "id": "ID",
+    "locale": "String",
+    "title": "String",
+    "updatedAt": "DateTime"
+  },
+  "implementsNode": true
+};
+
+const CompanyLocation = {
+  "name": "CompanyLocation",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "createdAt": "DateTime",
+    "externalId": "String",
+    "id": "ID",
+    "locale": "String",
+    "metafield": "Metafield",
+    "metafields": "Metafield",
+    "name": "String",
+    "updatedAt": "DateTime"
+  },
+  "implementsNode": true
+};
+
+const CompletePaymentChallenge = {
+  "name": "CompletePaymentChallenge",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "redirectUrl": "URL"
+  },
+  "implementsNode": false
+};
+
+const CompletionError = {
+  "name": "CompletionError",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "code": "CompletionErrorCode",
+    "message": "String"
+  },
+  "implementsNode": false
+};
+
+const CompletionErrorCode = {
+  "name": "CompletionErrorCode",
+  "kind": "ENUM"
+};
+
+const ComponentizableCartLine = {
+  "name": "ComponentizableCartLine",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "attribute": "Attribute",
+    "attributes": "Attribute",
+    "cost": "CartLineCost",
+    "discountAllocations": "CartDiscountAllocation",
+    "estimatedCost": "CartLineEstimatedCost",
+    "id": "ID",
+    "lineComponents": "CartLine",
+    "merchandise": "Merchandise",
+    "quantity": "Int",
+    "sellingPlanAllocation": "SellingPlanAllocation"
+  },
+  "implementsNode": true
+};
+
+const Country = {
+  "name": "Country",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "availableLanguages": "Language",
+    "currency": "Currency",
+    "isoCode": "CountryCode",
+    "market": "Market",
+    "name": "String",
+    "unitSystem": "UnitSystem"
+  },
+  "implementsNode": false
+};
+
+const CountryCode = {
+  "name": "CountryCode",
+  "kind": "ENUM"
+};
+
+const CreditCard = {
+  "name": "CreditCard",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "brand": "String",
+    "expiryMonth": "Int",
+    "expiryYear": "Int",
+    "firstDigits": "String",
+    "firstName": "String",
+    "lastDigits": "String",
+    "lastName": "String",
+    "maskedNumber": "String"
+  },
+  "implementsNode": false
+};
+
+const CreditCardPaymentInputV2 = {
+  "name": "CreditCardPaymentInputV2",
+  "kind": "INPUT_OBJECT",
+  "inputFieldBaseTypes": {
+    "paymentAmount": "MoneyInput",
+    "idempotencyKey": "String",
+    "billingAddress": "MailingAddressInput",
+    "vaultId": "String",
+    "test": "Boolean"
+  }
+};
+
+const CropRegion = {
+  "name": "CropRegion",
+  "kind": "ENUM"
+};
+
+const Currency = {
+  "name": "Currency",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "isoCode": "CurrencyCode",
+    "name": "String",
+    "symbol": "String"
+  },
+  "implementsNode": false
+};
+
+const CurrencyCode = {
+  "name": "CurrencyCode",
+  "kind": "ENUM"
+};
+
+const Customer = {
+  "name": "Customer",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "acceptsMarketing": "Boolean",
+    "addresses": "MailingAddressConnection",
+    "createdAt": "DateTime",
+    "defaultAddress": "MailingAddress",
+    "displayName": "String",
+    "email": "String",
+    "firstName": "String",
+    "id": "ID",
+    "lastIncompleteCheckout": "Checkout",
+    "lastName": "String",
+    "metafield": "Metafield",
+    "metafields": "Metafield",
+    "numberOfOrders": "UnsignedInt64",
+    "orders": "OrderConnection",
+    "phone": "String",
+    "tags": "String",
+    "updatedAt": "DateTime"
+  },
+  "implementsNode": false
+};
+
+const CustomerAccessToken = {
+  "name": "CustomerAccessToken",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "accessToken": "String",
+    "expiresAt": "DateTime"
+  },
+  "implementsNode": false
+};
+
+const CustomerAccessTokenCreateInput = {
+  "name": "CustomerAccessTokenCreateInput",
+  "kind": "INPUT_OBJECT",
+  "inputFieldBaseTypes": {
+    "email": "String",
+    "password": "String"
+  }
+};
+
+const CustomerAccessTokenCreatePayload = {
+  "name": "CustomerAccessTokenCreatePayload",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "customerAccessToken": "CustomerAccessToken",
+    "customerUserErrors": "CustomerUserError",
+    "userErrors": "UserError"
+  },
+  "implementsNode": false
+};
+
+const CustomerAccessTokenCreateWithMultipassPayload = {
+  "name": "CustomerAccessTokenCreateWithMultipassPayload",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "customerAccessToken": "CustomerAccessToken",
+    "customerUserErrors": "CustomerUserError"
+  },
+  "implementsNode": false
+};
+
+const CustomerAccessTokenDeletePayload = {
+  "name": "CustomerAccessTokenDeletePayload",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "deletedAccessToken": "String",
+    "deletedCustomerAccessTokenId": "String",
+    "userErrors": "UserError"
+  },
+  "implementsNode": false
+};
+
+const CustomerAccessTokenRenewPayload = {
+  "name": "CustomerAccessTokenRenewPayload",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "customerAccessToken": "CustomerAccessToken",
+    "userErrors": "UserError"
+  },
+  "implementsNode": false
+};
+
+const CustomerActivateByUrlPayload = {
+  "name": "CustomerActivateByUrlPayload",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "customer": "Customer",
+    "customerAccessToken": "CustomerAccessToken",
+    "customerUserErrors": "CustomerUserError"
+  },
+  "implementsNode": false
+};
+
+const CustomerActivateInput = {
+  "name": "CustomerActivateInput",
+  "kind": "INPUT_OBJECT",
+  "inputFieldBaseTypes": {
+    "activationToken": "String",
+    "password": "String"
+  }
+};
+
+const CustomerActivatePayload = {
+  "name": "CustomerActivatePayload",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "customer": "Customer",
+    "customerAccessToken": "CustomerAccessToken",
+    "customerUserErrors": "CustomerUserError",
+    "userErrors": "UserError"
+  },
+  "implementsNode": false
+};
+
+const CustomerAddressCreatePayload = {
+  "name": "CustomerAddressCreatePayload",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "customerAddress": "MailingAddress",
+    "customerUserErrors": "CustomerUserError",
+    "userErrors": "UserError"
+  },
+  "implementsNode": false
+};
+
+const CustomerAddressDeletePayload = {
+  "name": "CustomerAddressDeletePayload",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "customerUserErrors": "CustomerUserError",
+    "deletedCustomerAddressId": "String",
+    "userErrors": "UserError"
+  },
+  "implementsNode": false
+};
+
+const CustomerAddressUpdatePayload = {
+  "name": "CustomerAddressUpdatePayload",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "customerAddress": "MailingAddress",
+    "customerUserErrors": "CustomerUserError",
+    "userErrors": "UserError"
+  },
+  "implementsNode": false
+};
+
+const CustomerCreateInput = {
+  "name": "CustomerCreateInput",
+  "kind": "INPUT_OBJECT",
+  "inputFieldBaseTypes": {
+    "firstName": "String",
+    "lastName": "String",
+    "email": "String",
+    "phone": "String",
+    "password": "String",
+    "acceptsMarketing": "Boolean"
+  }
+};
+
+const CustomerCreatePayload = {
+  "name": "CustomerCreatePayload",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "customer": "Customer",
+    "customerUserErrors": "CustomerUserError",
+    "userErrors": "UserError"
+  },
+  "implementsNode": false
+};
+
+const CustomerDefaultAddressUpdatePayload = {
+  "name": "CustomerDefaultAddressUpdatePayload",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "customer": "Customer",
+    "customerUserErrors": "CustomerUserError",
+    "userErrors": "UserError"
+  },
+  "implementsNode": false
+};
+
+const CustomerErrorCode = {
+  "name": "CustomerErrorCode",
+  "kind": "ENUM"
+};
+
+const CustomerRecoverPayload = {
+  "name": "CustomerRecoverPayload",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "customerUserErrors": "CustomerUserError",
+    "userErrors": "UserError"
+  },
+  "implementsNode": false
+};
+
+const CustomerResetByUrlPayload = {
+  "name": "CustomerResetByUrlPayload",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "customer": "Customer",
+    "customerAccessToken": "CustomerAccessToken",
+    "customerUserErrors": "CustomerUserError",
+    "userErrors": "UserError"
+  },
+  "implementsNode": false
+};
+
+const CustomerResetInput = {
+  "name": "CustomerResetInput",
+  "kind": "INPUT_OBJECT",
+  "inputFieldBaseTypes": {
+    "resetToken": "String",
+    "password": "String"
+  }
+};
+
+const CustomerResetPayload = {
+  "name": "CustomerResetPayload",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "customer": "Customer",
+    "customerAccessToken": "CustomerAccessToken",
+    "customerUserErrors": "CustomerUserError",
+    "userErrors": "UserError"
+  },
+  "implementsNode": false
+};
+
+const CustomerUpdateInput = {
+  "name": "CustomerUpdateInput",
+  "kind": "INPUT_OBJECT",
+  "inputFieldBaseTypes": {
+    "firstName": "String",
+    "lastName": "String",
+    "email": "String",
+    "phone": "String",
+    "password": "String",
+    "acceptsMarketing": "Boolean"
+  }
+};
+
+const CustomerUpdatePayload = {
+  "name": "CustomerUpdatePayload",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "customer": "Customer",
+    "customerAccessToken": "CustomerAccessToken",
+    "customerUserErrors": "CustomerUserError",
+    "userErrors": "UserError"
+  },
+  "implementsNode": false
+};
+
+const CustomerUserError = {
+  "name": "CustomerUserError",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "code": "CustomerErrorCode",
+    "field": "String",
+    "message": "String"
+  },
+  "implementsNode": false
+};
+
+const DateTime = {
+  "name": "DateTime",
+  "kind": "SCALAR"
+};
+
+const Decimal = {
+  "name": "Decimal",
+  "kind": "SCALAR"
+};
+
+const DeliveryAddress = {
+  "name": "DeliveryAddress",
+  "kind": "UNION"
+};
+
+const DeliveryAddressInput = {
+  "name": "DeliveryAddressInput",
+  "kind": "INPUT_OBJECT",
+  "inputFieldBaseTypes": {
+    "deliveryAddress": "MailingAddressInput",
+    "deliveryAddressValidationStrategy": "DeliveryAddressValidationStrategy",
+    "customerAddressId": "ID"
+  }
+};
+
+const DeliveryAddressValidationStrategy = {
+  "name": "DeliveryAddressValidationStrategy",
+  "kind": "ENUM"
+};
+
+const DeliveryMethodType = {
+  "name": "DeliveryMethodType",
+  "kind": "ENUM"
+};
+
+const DigitalWallet = {
+  "name": "DigitalWallet",
+  "kind": "ENUM"
+};
+
+const DiscountAllocation = {
+  "name": "DiscountAllocation",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "allocatedAmount": "MoneyV2",
+    "discountApplication": "DiscountApplication"
+  },
+  "implementsNode": false
+};
+
+const DiscountApplication = {
+  "name": "DiscountApplication",
+  "kind": "INTERFACE",
+  "fieldBaseTypes": {
+    "allocationMethod": "DiscountApplicationAllocationMethod",
+    "targetSelection": "DiscountApplicationTargetSelection",
+    "targetType": "DiscountApplicationTargetType",
+    "value": "PricingValue"
+  },
+  "possibleTypes": ["AutomaticDiscountApplication", "DiscountCodeApplication", "ManualDiscountApplication", "ScriptDiscountApplication"]
+};
+
+const DiscountApplicationAllocationMethod = {
+  "name": "DiscountApplicationAllocationMethod",
+  "kind": "ENUM"
+};
+
+const DiscountApplicationConnection = {
+  "name": "DiscountApplicationConnection",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "edges": "DiscountApplicationEdge",
+    "nodes": "DiscountApplication",
+    "pageInfo": "PageInfo"
+  },
+  "implementsNode": false
+};
+
+const DiscountApplicationEdge = {
+  "name": "DiscountApplicationEdge",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "cursor": "String",
+    "node": "DiscountApplication"
+  },
+  "implementsNode": false
+};
+
+const DiscountApplicationTargetSelection = {
+  "name": "DiscountApplicationTargetSelection",
+  "kind": "ENUM"
+};
+
+const DiscountApplicationTargetType = {
+  "name": "DiscountApplicationTargetType",
+  "kind": "ENUM"
+};
+
+const DiscountCodeApplication = {
+  "name": "DiscountCodeApplication",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "allocationMethod": "DiscountApplicationAllocationMethod",
+    "applicable": "Boolean",
+    "code": "String",
+    "targetSelection": "DiscountApplicationTargetSelection",
+    "targetType": "DiscountApplicationTargetType",
+    "value": "PricingValue"
+  },
+  "implementsNode": false
+};
+
+const DisplayableError = {
+  "name": "DisplayableError",
+  "kind": "INTERFACE",
+  "fieldBaseTypes": {
+    "field": "String",
+    "message": "String"
+  },
+  "possibleTypes": ["CartUserError", "CheckoutUserError", "CustomerUserError", "MetafieldDeleteUserError", "MetafieldsSetUserError", "UserError"]
+};
+
+const Domain = {
+  "name": "Domain",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "host": "String",
+    "sslEnabled": "Boolean",
+    "url": "URL"
+  },
+  "implementsNode": false
+};
+
+const ExternalVideo = {
+  "name": "ExternalVideo",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "alt": "String",
+    "embedUrl": "URL",
+    "embeddedUrl": "URL",
+    "host": "MediaHost",
+    "id": "ID",
+    "mediaContentType": "MediaContentType",
+    "originUrl": "URL",
+    "presentation": "MediaPresentation",
+    "previewImage": "Image"
+  },
+  "implementsNode": true
+};
+
+const Filter = {
+  "name": "Filter",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "id": "String",
+    "label": "String",
+    "presentation": "FilterPresentation",
+    "type": "FilterType",
+    "values": "FilterValue"
+  },
+  "implementsNode": false
+};
+
+const FilterPresentation = {
+  "name": "FilterPresentation",
+  "kind": "ENUM"
+};
+
+const FilterType = {
+  "name": "FilterType",
+  "kind": "ENUM"
+};
+
+const FilterValue = {
+  "name": "FilterValue",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "count": "Int",
+    "id": "String",
+    "image": "MediaImage",
+    "input": "JSON",
+    "label": "String",
+    "swatch": "Swatch"
+  },
+  "implementsNode": false
+};
+
+const Float = {
+  "name": "Float",
+  "kind": "SCALAR"
+};
+
+const Fulfillment = {
+  "name": "Fulfillment",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "fulfillmentLineItems": "FulfillmentLineItemConnection",
+    "trackingCompany": "String",
+    "trackingInfo": "FulfillmentTrackingInfo"
+  },
+  "implementsNode": false
+};
+
+const FulfillmentLineItem = {
+  "name": "FulfillmentLineItem",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "lineItem": "OrderLineItem",
+    "quantity": "Int"
+  },
+  "implementsNode": false
+};
+
+const FulfillmentLineItemConnection = {
+  "name": "FulfillmentLineItemConnection",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "edges": "FulfillmentLineItemEdge",
+    "nodes": "FulfillmentLineItem",
+    "pageInfo": "PageInfo"
+  },
+  "implementsNode": false
+};
+
+const FulfillmentLineItemEdge = {
+  "name": "FulfillmentLineItemEdge",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "cursor": "String",
+    "node": "FulfillmentLineItem"
+  },
+  "implementsNode": false
+};
+
+const FulfillmentTrackingInfo = {
+  "name": "FulfillmentTrackingInfo",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "number": "String",
+    "url": "URL"
+  },
+  "implementsNode": false
+};
+
+const GenericFile = {
+  "name": "GenericFile",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "alt": "String",
+    "id": "ID",
+    "mimeType": "String",
+    "originalFileSize": "Int",
+    "previewImage": "Image",
+    "url": "URL"
+  },
+  "implementsNode": true
+};
+
+const GeoCoordinateInput = {
+  "name": "GeoCoordinateInput",
+  "kind": "INPUT_OBJECT",
+  "inputFieldBaseTypes": {
+    "latitude": "Float",
+    "longitude": "Float"
+  }
+};
+
+const HTML = {
+  "name": "HTML",
+  "kind": "SCALAR"
+};
+
+const HasMetafields = {
+  "name": "HasMetafields",
+  "kind": "INTERFACE",
+  "fieldBaseTypes": {
+    "metafield": "Metafield",
+    "metafields": "Metafield"
+  },
+  "possibleTypes": ["Article", "Blog", "Cart", "Collection", "Company", "CompanyLocation", "Customer", "Location", "Market", "Order", "Page", "Product", "ProductVariant", "Shop"]
+};
+
+const HasMetafieldsIdentifier = {
+  "name": "HasMetafieldsIdentifier",
+  "kind": "INPUT_OBJECT",
+  "inputFieldBaseTypes": {
+    "namespace": "String",
+    "key": "String"
+  }
+};
+
+const ID = {
+  "name": "ID",
+  "kind": "SCALAR"
+};
+
+const Image = {
+  "name": "Image",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "altText": "String",
+    "height": "Int",
+    "id": "ID",
+    "originalSrc": "URL",
+    "src": "URL",
+    "transformedSrc": "URL",
+    "url": "URL",
+    "width": "Int"
+  },
+  "implementsNode": false
+};
+
+const ImageConnection = {
+  "name": "ImageConnection",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "edges": "ImageEdge",
+    "nodes": "Image",
+    "pageInfo": "PageInfo"
+  },
+  "implementsNode": false
+};
+
+const ImageContentType = {
+  "name": "ImageContentType",
+  "kind": "ENUM"
+};
+
+const ImageEdge = {
+  "name": "ImageEdge",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "cursor": "String",
+    "node": "Image"
+  },
+  "implementsNode": false
+};
+
+const ImageTransformInput = {
+  "name": "ImageTransformInput",
+  "kind": "INPUT_OBJECT",
+  "inputFieldBaseTypes": {
+    "crop": "CropRegion",
+    "maxWidth": "Int",
+    "maxHeight": "Int",
+    "scale": "Int",
+    "preferredContentType": "ImageContentType"
+  }
+};
+
+const InContextAnnotation = {
+  "name": "InContextAnnotation",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "description": "String",
+    "type": "InContextAnnotationType"
+  },
+  "implementsNode": false
+};
+
+const InContextAnnotationType = {
+  "name": "InContextAnnotationType",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "kind": "String",
+    "name": "String"
+  },
+  "implementsNode": false
+};
+
+const Int = {
+  "name": "Int",
+  "kind": "SCALAR"
+};
+
+const JSON = {
+  "name": "JSON",
+  "kind": "SCALAR"
+};
+
+const Language = {
+  "name": "Language",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "endonymName": "String",
+    "isoCode": "LanguageCode",
+    "name": "String"
+  },
+  "implementsNode": false
+};
+
+const LanguageCode = {
+  "name": "LanguageCode",
+  "kind": "ENUM"
+};
+
+const Localization = {
+  "name": "Localization",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "availableCountries": "Country",
+    "availableLanguages": "Language",
+    "country": "Country",
+    "language": "Language",
+    "market": "Market"
+  },
+  "implementsNode": false
+};
+
+const Location = {
+  "name": "Location",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "address": "LocationAddress",
+    "id": "ID",
+    "metafield": "Metafield",
+    "metafields": "Metafield",
+    "name": "String"
+  },
+  "implementsNode": true
+};
+
+const LocationAddress = {
+  "name": "LocationAddress",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "address1": "String",
+    "address2": "String",
+    "city": "String",
+    "country": "String",
+    "countryCode": "String",
+    "formatted": "String",
+    "latitude": "Float",
+    "longitude": "Float",
+    "phone": "String",
+    "province": "String",
+    "provinceCode": "String",
+    "zip": "String"
+  },
+  "implementsNode": false
+};
+
+const LocationConnection = {
+  "name": "LocationConnection",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "edges": "LocationEdge",
+    "nodes": "Location",
+    "pageInfo": "PageInfo"
+  },
+  "implementsNode": false
+};
+
+const LocationEdge = {
+  "name": "LocationEdge",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "cursor": "String",
+    "node": "Location"
+  },
+  "implementsNode": false
+};
+
+const LocationSortKeys = {
+  "name": "LocationSortKeys",
+  "kind": "ENUM"
+};
+
+const MailingAddress = {
+  "name": "MailingAddress",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "address1": "String",
+    "address2": "String",
+    "city": "String",
+    "company": "String",
+    "country": "String",
+    "countryCode": "String",
+    "countryCodeV2": "CountryCode",
+    "firstName": "String",
+    "formatted": "String",
+    "formattedArea": "String",
+    "id": "ID",
+    "lastName": "String",
+    "latitude": "Float",
+    "longitude": "Float",
+    "name": "String",
+    "phone": "String",
+    "province": "String",
+    "provinceCode": "String",
+    "zip": "String"
+  },
+  "implementsNode": true
+};
+
+const MailingAddressConnection = {
+  "name": "MailingAddressConnection",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "edges": "MailingAddressEdge",
+    "nodes": "MailingAddress",
+    "pageInfo": "PageInfo"
+  },
+  "implementsNode": false
+};
+
+const MailingAddressEdge = {
+  "name": "MailingAddressEdge",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "cursor": "String",
+    "node": "MailingAddress"
+  },
+  "implementsNode": false
+};
+
+const MailingAddressInput = {
+  "name": "MailingAddressInput",
+  "kind": "INPUT_OBJECT",
+  "inputFieldBaseTypes": {
+    "address1": "String",
+    "address2": "String",
+    "city": "String",
+    "company": "String",
+    "country": "String",
+    "firstName": "String",
+    "lastName": "String",
+    "phone": "String",
+    "province": "String",
+    "zip": "String"
+  }
+};
+
+const ManualDiscountApplication = {
+  "name": "ManualDiscountApplication",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "allocationMethod": "DiscountApplicationAllocationMethod",
+    "description": "String",
+    "targetSelection": "DiscountApplicationTargetSelection",
+    "targetType": "DiscountApplicationTargetType",
+    "title": "String",
+    "value": "PricingValue"
+  },
+  "implementsNode": false
+};
+
+const Market = {
+  "name": "Market",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "handle": "String",
+    "id": "ID",
+    "metafield": "Metafield",
+    "metafields": "Metafield"
+  },
+  "implementsNode": true
+};
+
+const Media = {
+  "name": "Media",
+  "kind": "INTERFACE",
+  "fieldBaseTypes": {
+    "alt": "String",
+    "id": "ID",
+    "mediaContentType": "MediaContentType",
+    "presentation": "MediaPresentation",
+    "previewImage": "Image"
+  },
+  "possibleTypes": ["ExternalVideo", "MediaImage", "Model3d", "Video"]
+};
+
+const MediaConnection = {
+  "name": "MediaConnection",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "edges": "MediaEdge",
+    "nodes": "Media",
+    "pageInfo": "PageInfo"
+  },
+  "implementsNode": false
+};
+
+const MediaContentType = {
+  "name": "MediaContentType",
+  "kind": "ENUM"
+};
+
+const MediaEdge = {
+  "name": "MediaEdge",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "cursor": "String",
+    "node": "Media"
+  },
+  "implementsNode": false
+};
+
+const MediaHost = {
+  "name": "MediaHost",
+  "kind": "ENUM"
+};
+
+const MediaImage = {
+  "name": "MediaImage",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "alt": "String",
+    "id": "ID",
+    "image": "Image",
+    "mediaContentType": "MediaContentType",
+    "presentation": "MediaPresentation",
+    "previewImage": "Image"
+  },
+  "implementsNode": true
+};
+
+const MediaPresentation = {
+  "name": "MediaPresentation",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "asJson": "JSON",
+    "id": "ID"
+  },
+  "implementsNode": true
+};
+
+const MediaPresentationFormat = {
+  "name": "MediaPresentationFormat",
+  "kind": "ENUM"
+};
+
+const Menu = {
+  "name": "Menu",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "handle": "String",
+    "id": "ID",
+    "items": "MenuItem",
+    "itemsCount": "Int",
+    "title": "String"
+  },
+  "implementsNode": true
+};
+
+const MenuItem = {
+  "name": "MenuItem",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "id": "ID",
+    "items": "MenuItem",
+    "resource": "MenuItemResource",
+    "resourceId": "ID",
+    "tags": "String",
+    "title": "String",
+    "type": "MenuItemType",
+    "url": "URL"
+  },
+  "implementsNode": true
+};
+
+const MenuItemResource = {
+  "name": "MenuItemResource",
+  "kind": "UNION"
+};
+
+const MenuItemType = {
+  "name": "MenuItemType",
+  "kind": "ENUM"
+};
+
+const Merchandise = {
+  "name": "Merchandise",
+  "kind": "UNION"
+};
+
+const Metafield = {
+  "name": "Metafield",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "createdAt": "DateTime",
+    "description": "String",
+    "id": "ID",
+    "key": "String",
+    "namespace": "String",
+    "parentResource": "MetafieldParentResource",
+    "reference": "MetafieldReference",
+    "references": "MetafieldReferenceConnection",
+    "type": "String",
+    "updatedAt": "DateTime",
+    "value": "String"
+  },
+  "implementsNode": true
+};
+
+const MetafieldDeleteErrorCode = {
+  "name": "MetafieldDeleteErrorCode",
+  "kind": "ENUM"
+};
+
+const MetafieldDeleteUserError = {
+  "name": "MetafieldDeleteUserError",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "code": "MetafieldDeleteErrorCode",
+    "field": "String",
+    "message": "String"
+  },
+  "implementsNode": false
+};
+
+const MetafieldFilter = {
+  "name": "MetafieldFilter",
+  "kind": "INPUT_OBJECT",
+  "inputFieldBaseTypes": {
+    "namespace": "String",
+    "key": "String",
+    "value": "String"
+  }
+};
+
+const MetafieldParentResource = {
+  "name": "MetafieldParentResource",
+  "kind": "UNION"
+};
+
+const MetafieldReference = {
+  "name": "MetafieldReference",
+  "kind": "UNION"
+};
+
+const MetafieldReferenceConnection = {
+  "name": "MetafieldReferenceConnection",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "edges": "MetafieldReferenceEdge",
+    "nodes": "MetafieldReference",
+    "pageInfo": "PageInfo"
+  },
+  "implementsNode": false
+};
+
+const MetafieldReferenceEdge = {
+  "name": "MetafieldReferenceEdge",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "cursor": "String",
+    "node": "MetafieldReference"
+  },
+  "implementsNode": false
+};
+
+const MetafieldsSetUserError = {
+  "name": "MetafieldsSetUserError",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "code": "MetafieldsSetUserErrorCode",
+    "elementIndex": "Int",
+    "field": "String",
+    "message": "String"
+  },
+  "implementsNode": false
+};
+
+const MetafieldsSetUserErrorCode = {
+  "name": "MetafieldsSetUserErrorCode",
+  "kind": "ENUM"
+};
+
+const Metaobject = {
+  "name": "Metaobject",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "field": "MetaobjectField",
+    "fields": "MetaobjectField",
+    "handle": "String",
+    "id": "ID",
+    "onlineStoreUrl": "URL",
+    "seo": "MetaobjectSEO",
+    "type": "String",
+    "updatedAt": "DateTime"
+  },
+  "implementsNode": true
+};
+
+const MetaobjectConnection = {
+  "name": "MetaobjectConnection",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "edges": "MetaobjectEdge",
+    "nodes": "Metaobject",
+    "pageInfo": "PageInfo"
+  },
+  "implementsNode": false
+};
+
+const MetaobjectEdge = {
+  "name": "MetaobjectEdge",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "cursor": "String",
+    "node": "Metaobject"
+  },
+  "implementsNode": false
+};
+
+const MetaobjectField = {
+  "name": "MetaobjectField",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "key": "String",
+    "reference": "MetafieldReference",
+    "references": "MetafieldReferenceConnection",
+    "type": "String",
+    "value": "String"
+  },
+  "implementsNode": false
+};
+
+const MetaobjectHandleInput = {
+  "name": "MetaobjectHandleInput",
+  "kind": "INPUT_OBJECT",
+  "inputFieldBaseTypes": {
+    "handle": "String",
+    "type": "String"
+  }
+};
+
+const MetaobjectSEO = {
+  "name": "MetaobjectSEO",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "description": "MetaobjectField",
+    "title": "MetaobjectField"
+  },
+  "implementsNode": false
+};
+
+const Model3d = {
+  "name": "Model3d",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "alt": "String",
+    "id": "ID",
+    "mediaContentType": "MediaContentType",
+    "presentation": "MediaPresentation",
+    "previewImage": "Image",
+    "sources": "Model3dSource"
+  },
+  "implementsNode": true
+};
+
+const Model3dSource = {
+  "name": "Model3dSource",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "filesize": "Int",
+    "format": "String",
+    "mimeType": "String",
+    "url": "String"
+  },
+  "implementsNode": false
+};
+
+const MoneyInput = {
+  "name": "MoneyInput",
+  "kind": "INPUT_OBJECT",
+  "inputFieldBaseTypes": {
+    "amount": "Decimal",
+    "currencyCode": "CurrencyCode"
+  }
+};
+
+const MoneyV2 = {
+  "name": "MoneyV2",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "amount": "Decimal",
+    "currencyCode": "CurrencyCode"
+  },
+  "implementsNode": false
+};
+
+const Mutation = {
+  "name": "Mutation",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "cartAttributesUpdate": "CartAttributesUpdatePayload",
+    "cartBuyerIdentityUpdate": "CartBuyerIdentityUpdatePayload",
+    "cartCreate": "CartCreatePayload",
+    "cartDiscountCodesUpdate": "CartDiscountCodesUpdatePayload",
+    "cartLinesAdd": "CartLinesAddPayload",
+    "cartLinesRemove": "CartLinesRemovePayload",
+    "cartLinesUpdate": "CartLinesUpdatePayload",
+    "cartMetafieldDelete": "CartMetafieldDeletePayload",
+    "cartMetafieldsSet": "CartMetafieldsSetPayload",
+    "cartNoteUpdate": "CartNoteUpdatePayload",
+    "cartPaymentUpdate": "CartPaymentUpdatePayload",
+    "cartSelectedDeliveryOptionsUpdate": "CartSelectedDeliveryOptionsUpdatePayload",
+    "cartSubmitForCompletion": "CartSubmitForCompletionPayload",
+    "checkoutAttributesUpdateV2": "CheckoutAttributesUpdateV2Payload",
+    "checkoutCompleteFree": "CheckoutCompleteFreePayload",
+    "checkoutCompleteWithCreditCardV2": "CheckoutCompleteWithCreditCardV2Payload",
+    "checkoutCompleteWithTokenizedPaymentV3": "CheckoutCompleteWithTokenizedPaymentV3Payload",
+    "checkoutCreate": "CheckoutCreatePayload",
+    "checkoutCustomerAssociateV2": "CheckoutCustomerAssociateV2Payload",
+    "checkoutCustomerDisassociateV2": "CheckoutCustomerDisassociateV2Payload",
+    "checkoutDiscountCodeApplyV2": "CheckoutDiscountCodeApplyV2Payload",
+    "checkoutDiscountCodeRemove": "CheckoutDiscountCodeRemovePayload",
+    "checkoutEmailUpdateV2": "CheckoutEmailUpdateV2Payload",
+    "checkoutGiftCardRemoveV2": "CheckoutGiftCardRemoveV2Payload",
+    "checkoutGiftCardsAppend": "CheckoutGiftCardsAppendPayload",
+    "checkoutLineItemsAdd": "CheckoutLineItemsAddPayload",
+    "checkoutLineItemsRemove": "CheckoutLineItemsRemovePayload",
+    "checkoutLineItemsReplace": "CheckoutLineItemsReplacePayload",
+    "checkoutLineItemsUpdate": "CheckoutLineItemsUpdatePayload",
+    "checkoutShippingAddressUpdateV2": "CheckoutShippingAddressUpdateV2Payload",
+    "checkoutShippingLineUpdate": "CheckoutShippingLineUpdatePayload",
+    "customerAccessTokenCreate": "CustomerAccessTokenCreatePayload",
+    "customerAccessTokenCreateWithMultipass": "CustomerAccessTokenCreateWithMultipassPayload",
+    "customerAccessTokenDelete": "CustomerAccessTokenDeletePayload",
+    "customerAccessTokenRenew": "CustomerAccessTokenRenewPayload",
+    "customerActivate": "CustomerActivatePayload",
+    "customerActivateByUrl": "CustomerActivateByUrlPayload",
+    "customerAddressCreate": "CustomerAddressCreatePayload",
+    "customerAddressDelete": "CustomerAddressDeletePayload",
+    "customerAddressUpdate": "CustomerAddressUpdatePayload",
+    "customerCreate": "CustomerCreatePayload",
+    "customerDefaultAddressUpdate": "CustomerDefaultAddressUpdatePayload",
+    "customerRecover": "CustomerRecoverPayload",
+    "customerReset": "CustomerResetPayload",
+    "customerResetByUrl": "CustomerResetByUrlPayload",
+    "customerUpdate": "CustomerUpdatePayload"
+  },
+  "implementsNode": false,
+  "relayInputObjectBaseTypes": {
+    "cartCreate": "CartInput",
+    "cartMetafieldDelete": "CartMetafieldDeleteInput",
+    "checkoutAttributesUpdateV2": "CheckoutAttributesUpdateV2Input",
+    "checkoutCreate": "CheckoutCreateInput",
+    "customerAccessTokenCreate": "CustomerAccessTokenCreateInput",
+    "customerActivate": "CustomerActivateInput",
+    "customerCreate": "CustomerCreateInput",
+    "customerReset": "CustomerResetInput"
+  }
+};
+
+const Node = {
+  "name": "Node",
+  "kind": "INTERFACE",
+  "fieldBaseTypes": {
+    "id": "ID"
+  },
+  "possibleTypes": ["AppliedGiftCard", "Article", "Blog", "Cart", "CartLine", "Checkout", "CheckoutLineItem", "Collection", "Comment", "Company", "CompanyContact", "CompanyLocation", "ComponentizableCartLine", "ExternalVideo", "GenericFile", "Location", "MailingAddress", "Market", "MediaImage", "MediaPresentation", "Menu", "MenuItem", "Metafield", "Metaobject", "Model3d", "Order", "Page", "Payment", "Product", "ProductOption", "ProductVariant", "Shop", "ShopPolicy", "UrlRedirect", "Video"]
+};
+
+const OnlineStorePublishable = {
+  "name": "OnlineStorePublishable",
+  "kind": "INTERFACE",
+  "fieldBaseTypes": {
+    "onlineStoreUrl": "URL"
+  },
+  "possibleTypes": ["Article", "Blog", "Collection", "Metaobject", "Page", "Product"]
+};
+
+const Order = {
+  "name": "Order",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "billingAddress": "MailingAddress",
+    "cancelReason": "OrderCancelReason",
+    "canceledAt": "DateTime",
+    "currencyCode": "CurrencyCode",
+    "currentSubtotalPrice": "MoneyV2",
+    "currentTotalDuties": "MoneyV2",
+    "currentTotalPrice": "MoneyV2",
+    "currentTotalTax": "MoneyV2",
+    "customAttributes": "Attribute",
+    "customerLocale": "String",
+    "customerUrl": "URL",
+    "discountApplications": "DiscountApplicationConnection",
+    "edited": "Boolean",
+    "email": "String",
+    "financialStatus": "OrderFinancialStatus",
+    "fulfillmentStatus": "OrderFulfillmentStatus",
+    "id": "ID",
+    "lineItems": "OrderLineItemConnection",
+    "metafield": "Metafield",
+    "metafields": "Metafield",
+    "name": "String",
+    "orderNumber": "Int",
+    "originalTotalDuties": "MoneyV2",
+    "originalTotalPrice": "MoneyV2",
+    "phone": "String",
+    "processedAt": "DateTime",
+    "shippingAddress": "MailingAddress",
+    "shippingDiscountAllocations": "DiscountAllocation",
+    "statusUrl": "URL",
+    "subtotalPrice": "MoneyV2",
+    "subtotalPriceV2": "MoneyV2",
+    "successfulFulfillments": "Fulfillment",
+    "totalPrice": "MoneyV2",
+    "totalPriceV2": "MoneyV2",
+    "totalRefunded": "MoneyV2",
+    "totalRefundedV2": "MoneyV2",
+    "totalShippingPrice": "MoneyV2",
+    "totalShippingPriceV2": "MoneyV2",
+    "totalTax": "MoneyV2",
+    "totalTaxV2": "MoneyV2"
+  },
+  "implementsNode": true
+};
+
+const OrderCancelReason = {
+  "name": "OrderCancelReason",
+  "kind": "ENUM"
+};
+
+const OrderConnection = {
+  "name": "OrderConnection",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "edges": "OrderEdge",
+    "nodes": "Order",
+    "pageInfo": "PageInfo",
+    "totalCount": "UnsignedInt64"
+  },
+  "implementsNode": false
+};
+
+const OrderEdge = {
+  "name": "OrderEdge",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "cursor": "String",
+    "node": "Order"
+  },
+  "implementsNode": false
+};
+
+const OrderFinancialStatus = {
+  "name": "OrderFinancialStatus",
+  "kind": "ENUM"
+};
+
+const OrderFulfillmentStatus = {
+  "name": "OrderFulfillmentStatus",
+  "kind": "ENUM"
+};
+
+const OrderLineItem = {
+  "name": "OrderLineItem",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "currentQuantity": "Int",
+    "customAttributes": "Attribute",
+    "discountAllocations": "DiscountAllocation",
+    "discountedTotalPrice": "MoneyV2",
+    "originalTotalPrice": "MoneyV2",
+    "quantity": "Int",
+    "title": "String",
+    "variant": "ProductVariant"
+  },
+  "implementsNode": false
+};
+
+const OrderLineItemConnection = {
+  "name": "OrderLineItemConnection",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "edges": "OrderLineItemEdge",
+    "nodes": "OrderLineItem",
+    "pageInfo": "PageInfo"
+  },
+  "implementsNode": false
+};
+
+const OrderLineItemEdge = {
+  "name": "OrderLineItemEdge",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "cursor": "String",
+    "node": "OrderLineItem"
+  },
+  "implementsNode": false
+};
+
+const OrderSortKeys = {
+  "name": "OrderSortKeys",
+  "kind": "ENUM"
+};
+
+const Page = {
+  "name": "Page",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "body": "HTML",
+    "bodySummary": "String",
+    "createdAt": "DateTime",
+    "handle": "String",
+    "id": "ID",
+    "metafield": "Metafield",
+    "metafields": "Metafield",
+    "onlineStoreUrl": "URL",
+    "seo": "SEO",
+    "title": "String",
+    "trackingParameters": "String",
+    "updatedAt": "DateTime"
+  },
+  "implementsNode": true
+};
+
+const PageConnection = {
+  "name": "PageConnection",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "edges": "PageEdge",
+    "nodes": "Page",
+    "pageInfo": "PageInfo"
+  },
+  "implementsNode": false
+};
+
+const PageEdge = {
+  "name": "PageEdge",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "cursor": "String",
+    "node": "Page"
+  },
+  "implementsNode": false
+};
+
+const PageInfo = {
+  "name": "PageInfo",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "endCursor": "String",
+    "hasNextPage": "Boolean",
+    "hasPreviousPage": "Boolean",
+    "startCursor": "String"
+  },
+  "implementsNode": false
+};
+
+const PageSortKeys = {
+  "name": "PageSortKeys",
+  "kind": "ENUM"
+};
+
+const Payment = {
+  "name": "Payment",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "amount": "MoneyV2",
+    "amountV2": "MoneyV2",
+    "billingAddress": "MailingAddress",
+    "checkout": "Checkout",
+    "creditCard": "CreditCard",
+    "errorMessage": "String",
+    "id": "ID",
+    "idempotencyKey": "String",
+    "nextActionUrl": "URL",
+    "ready": "Boolean",
+    "test": "Boolean",
+    "transaction": "Transaction"
+  },
+  "implementsNode": true
+};
+
+const PaymentSettings = {
+  "name": "PaymentSettings",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "acceptedCardBrands": "CardBrand",
+    "cardVaultUrl": "URL",
+    "countryCode": "CountryCode",
+    "currencyCode": "CurrencyCode",
+    "enabledPresentmentCurrencies": "CurrencyCode",
+    "shopifyPaymentsAccountId": "String",
+    "supportedDigitalWallets": "DigitalWallet"
+  },
+  "implementsNode": false
+};
+
+const PaymentTokenType = {
+  "name": "PaymentTokenType",
+  "kind": "ENUM"
+};
+
+const PredictiveSearchLimitScope = {
+  "name": "PredictiveSearchLimitScope",
+  "kind": "ENUM"
+};
+
+const PredictiveSearchResult = {
+  "name": "PredictiveSearchResult",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "articles": "Article",
+    "collections": "Collection",
+    "pages": "Page",
+    "products": "Product",
+    "queries": "SearchQuerySuggestion"
+  },
+  "implementsNode": false
+};
+
+const PredictiveSearchType = {
+  "name": "PredictiveSearchType",
+  "kind": "ENUM"
+};
+
+const PreferenceDeliveryMethodType = {
+  "name": "PreferenceDeliveryMethodType",
+  "kind": "ENUM"
+};
+
+const PriceRangeFilter = {
+  "name": "PriceRangeFilter",
+  "kind": "INPUT_OBJECT",
+  "inputFieldBaseTypes": {
+    "min": "Float",
+    "max": "Float"
+  }
+};
+
+const PricingPercentageValue = {
+  "name": "PricingPercentageValue",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "percentage": "Float"
+  },
+  "implementsNode": false
+};
+
+const PricingValue = {
+  "name": "PricingValue",
+  "kind": "UNION"
+};
+
+const Product = {
+  "name": "Product",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "availableForSale": "Boolean",
+    "collections": "CollectionConnection",
+    "compareAtPriceRange": "ProductPriceRange",
+    "createdAt": "DateTime",
+    "description": "String",
+    "descriptionHtml": "HTML",
+    "featuredImage": "Image",
+    "handle": "String",
+    "id": "ID",
+    "images": "ImageConnection",
+    "isGiftCard": "Boolean",
+    "media": "MediaConnection",
+    "metafield": "Metafield",
+    "metafields": "Metafield",
+    "onlineStoreUrl": "URL",
+    "options": "ProductOption",
+    "priceRange": "ProductPriceRange",
+    "productType": "String",
+    "publishedAt": "DateTime",
+    "requiresSellingPlan": "Boolean",
+    "sellingPlanGroups": "SellingPlanGroupConnection",
+    "seo": "SEO",
+    "tags": "String",
+    "title": "String",
+    "totalInventory": "Int",
+    "trackingParameters": "String",
+    "updatedAt": "DateTime",
+    "variantBySelectedOptions": "ProductVariant",
+    "variants": "ProductVariantConnection",
+    "vendor": "String"
+  },
+  "implementsNode": true
+};
+
+const ProductCollectionSortKeys = {
+  "name": "ProductCollectionSortKeys",
+  "kind": "ENUM"
+};
+
+const ProductConnection = {
+  "name": "ProductConnection",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "edges": "ProductEdge",
+    "filters": "Filter",
+    "nodes": "Product",
+    "pageInfo": "PageInfo"
+  },
+  "implementsNode": false
+};
+
+const ProductEdge = {
+  "name": "ProductEdge",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "cursor": "String",
+    "node": "Product"
+  },
+  "implementsNode": false
+};
+
+const ProductFilter = {
+  "name": "ProductFilter",
+  "kind": "INPUT_OBJECT",
+  "inputFieldBaseTypes": {
+    "available": "Boolean",
+    "variantOption": "VariantOptionFilter",
+    "productType": "String",
+    "productVendor": "String",
+    "price": "PriceRangeFilter",
+    "productMetafield": "MetafieldFilter",
+    "variantMetafield": "MetafieldFilter",
+    "tag": "String"
+  }
+};
+
+const ProductImageSortKeys = {
+  "name": "ProductImageSortKeys",
+  "kind": "ENUM"
+};
+
+const ProductMediaSortKeys = {
+  "name": "ProductMediaSortKeys",
+  "kind": "ENUM"
+};
+
+const ProductOption = {
+  "name": "ProductOption",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "id": "ID",
+    "name": "String",
+    "values": "String"
+  },
+  "implementsNode": true
+};
+
+const ProductPriceRange = {
+  "name": "ProductPriceRange",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "maxVariantPrice": "MoneyV2",
+    "minVariantPrice": "MoneyV2"
+  },
+  "implementsNode": false
+};
+
+const ProductRecommendationIntent = {
+  "name": "ProductRecommendationIntent",
+  "kind": "ENUM"
+};
+
+const ProductSortKeys = {
+  "name": "ProductSortKeys",
+  "kind": "ENUM"
+};
+
+const ProductVariant = {
+  "name": "ProductVariant",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "availableForSale": "Boolean",
+    "barcode": "String",
+    "compareAtPrice": "MoneyV2",
+    "compareAtPriceV2": "MoneyV2",
+    "currentlyNotInStock": "Boolean",
+    "id": "ID",
+    "image": "Image",
+    "metafield": "Metafield",
+    "metafields": "Metafield",
+    "price": "MoneyV2",
+    "priceV2": "MoneyV2",
+    "product": "Product",
+    "quantityAvailable": "Int",
+    "quantityPriceBreaks": "QuantityPriceBreakConnection",
+    "quantityRule": "QuantityRule",
+    "requiresShipping": "Boolean",
+    "selectedOptions": "SelectedOption",
+    "sellingPlanAllocations": "SellingPlanAllocationConnection",
+    "sku": "String",
+    "storeAvailability": "StoreAvailabilityConnection",
+    "taxable": "Boolean",
+    "title": "String",
+    "unitPrice": "MoneyV2",
+    "unitPriceMeasurement": "UnitPriceMeasurement",
+    "weight": "Float",
+    "weightUnit": "WeightUnit"
+  },
+  "implementsNode": true
+};
+
+const ProductVariantConnection = {
+  "name": "ProductVariantConnection",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "edges": "ProductVariantEdge",
+    "nodes": "ProductVariant",
+    "pageInfo": "PageInfo"
+  },
+  "implementsNode": false
+};
+
+const ProductVariantEdge = {
+  "name": "ProductVariantEdge",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "cursor": "String",
+    "node": "ProductVariant"
+  },
+  "implementsNode": false
+};
+
+const ProductVariantSortKeys = {
+  "name": "ProductVariantSortKeys",
+  "kind": "ENUM"
+};
+
+const PurchasingCompany = {
+  "name": "PurchasingCompany",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "company": "Company",
+    "contact": "CompanyContact",
+    "location": "CompanyLocation"
+  },
+  "implementsNode": false
+};
+
+const QuantityPriceBreak = {
+  "name": "QuantityPriceBreak",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "minimumQuantity": "Int",
+    "price": "MoneyV2"
+  },
+  "implementsNode": false
+};
+
+const QuantityPriceBreakConnection = {
+  "name": "QuantityPriceBreakConnection",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "edges": "QuantityPriceBreakEdge",
+    "nodes": "QuantityPriceBreak",
+    "pageInfo": "PageInfo"
+  },
+  "implementsNode": false
+};
+
+const QuantityPriceBreakEdge = {
+  "name": "QuantityPriceBreakEdge",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "cursor": "String",
+    "node": "QuantityPriceBreak"
+  },
+  "implementsNode": false
+};
+
+const QuantityRule = {
+  "name": "QuantityRule",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "increment": "Int",
+    "maximum": "Int",
+    "minimum": "Int"
+  },
+  "implementsNode": false
+};
+
+const QueryRoot = {
+  "name": "QueryRoot",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "article": "Article",
+    "articles": "ArticleConnection",
+    "blog": "Blog",
+    "blogByHandle": "Blog",
+    "blogs": "BlogConnection",
+    "cart": "Cart",
+    "cartCompletionAttempt": "CartCompletionAttemptResult",
+    "collection": "Collection",
+    "collectionByHandle": "Collection",
+    "collections": "CollectionConnection",
+    "customer": "Customer",
+    "localization": "Localization",
+    "locations": "LocationConnection",
+    "menu": "Menu",
+    "metaobject": "Metaobject",
+    "metaobjects": "MetaobjectConnection",
+    "node": "Node",
+    "nodes": "Node",
+    "page": "Page",
+    "pageByHandle": "Page",
+    "pages": "PageConnection",
+    "predictiveSearch": "PredictiveSearchResult",
+    "product": "Product",
+    "productByHandle": "Product",
+    "productRecommendations": "Product",
+    "productTags": "StringConnection",
+    "productTypes": "StringConnection",
+    "products": "ProductConnection",
+    "publicApiVersions": "ApiVersion",
+    "search": "SearchResultItemConnection",
+    "shop": "Shop",
+    "urlRedirects": "UrlRedirectConnection"
+  },
+  "implementsNode": false
+};
+
+const SEO = {
+  "name": "SEO",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "description": "String",
+    "title": "String"
+  },
+  "implementsNode": false
+};
+
+const ScriptDiscountApplication = {
+  "name": "ScriptDiscountApplication",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "allocationMethod": "DiscountApplicationAllocationMethod",
+    "targetSelection": "DiscountApplicationTargetSelection",
+    "targetType": "DiscountApplicationTargetType",
+    "title": "String",
+    "value": "PricingValue"
+  },
+  "implementsNode": false
+};
+
+const SearchPrefixQueryType = {
+  "name": "SearchPrefixQueryType",
+  "kind": "ENUM"
+};
+
+const SearchQuerySuggestion = {
+  "name": "SearchQuerySuggestion",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "styledText": "String",
+    "text": "String",
+    "trackingParameters": "String"
+  },
+  "implementsNode": false
+};
+
+const SearchResultItem = {
+  "name": "SearchResultItem",
+  "kind": "UNION"
+};
+
+const SearchResultItemConnection = {
+  "name": "SearchResultItemConnection",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "edges": "SearchResultItemEdge",
+    "nodes": "SearchResultItem",
+    "pageInfo": "PageInfo",
+    "productFilters": "Filter",
+    "totalCount": "Int"
+  },
+  "implementsNode": false
+};
+
+const SearchResultItemEdge = {
+  "name": "SearchResultItemEdge",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "cursor": "String",
+    "node": "SearchResultItem"
+  },
+  "implementsNode": false
+};
+
+const SearchSortKeys = {
+  "name": "SearchSortKeys",
+  "kind": "ENUM"
+};
+
+const SearchType = {
+  "name": "SearchType",
+  "kind": "ENUM"
+};
+
+const SearchUnavailableProductsType = {
+  "name": "SearchUnavailableProductsType",
+  "kind": "ENUM"
+};
+
+const SearchableField = {
+  "name": "SearchableField",
+  "kind": "ENUM"
+};
+
+const SelectedOption = {
+  "name": "SelectedOption",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "name": "String",
+    "value": "String"
+  },
+  "implementsNode": false
+};
+
+const SelectedOptionInput = {
+  "name": "SelectedOptionInput",
+  "kind": "INPUT_OBJECT",
+  "inputFieldBaseTypes": {
+    "name": "String",
+    "value": "String"
+  }
+};
+
+const SellingPlan = {
+  "name": "SellingPlan",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "checkoutCharge": "SellingPlanCheckoutCharge",
+    "description": "String",
+    "id": "ID",
+    "name": "String",
+    "options": "SellingPlanOption",
+    "priceAdjustments": "SellingPlanPriceAdjustment",
+    "recurringDeliveries": "Boolean"
+  },
+  "implementsNode": false
+};
+
+const SellingPlanAllocation = {
+  "name": "SellingPlanAllocation",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "checkoutChargeAmount": "MoneyV2",
+    "priceAdjustments": "SellingPlanAllocationPriceAdjustment",
+    "remainingBalanceChargeAmount": "MoneyV2",
+    "sellingPlan": "SellingPlan"
+  },
+  "implementsNode": false
+};
+
+const SellingPlanAllocationConnection = {
+  "name": "SellingPlanAllocationConnection",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "edges": "SellingPlanAllocationEdge",
+    "nodes": "SellingPlanAllocation",
+    "pageInfo": "PageInfo"
+  },
+  "implementsNode": false
+};
+
+const SellingPlanAllocationEdge = {
+  "name": "SellingPlanAllocationEdge",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "cursor": "String",
+    "node": "SellingPlanAllocation"
+  },
+  "implementsNode": false
+};
+
+const SellingPlanAllocationPriceAdjustment = {
+  "name": "SellingPlanAllocationPriceAdjustment",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "compareAtPrice": "MoneyV2",
+    "perDeliveryPrice": "MoneyV2",
+    "price": "MoneyV2",
+    "unitPrice": "MoneyV2"
+  },
+  "implementsNode": false
+};
+
+const SellingPlanCheckoutCharge = {
+  "name": "SellingPlanCheckoutCharge",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "type": "SellingPlanCheckoutChargeType",
+    "value": "SellingPlanCheckoutChargeValue"
+  },
+  "implementsNode": false
+};
+
+const SellingPlanCheckoutChargePercentageValue = {
+  "name": "SellingPlanCheckoutChargePercentageValue",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "percentage": "Float"
+  },
+  "implementsNode": false
+};
+
+const SellingPlanCheckoutChargeType = {
+  "name": "SellingPlanCheckoutChargeType",
+  "kind": "ENUM"
+};
+
+const SellingPlanCheckoutChargeValue = {
+  "name": "SellingPlanCheckoutChargeValue",
+  "kind": "UNION"
+};
+
+const SellingPlanConnection = {
+  "name": "SellingPlanConnection",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "edges": "SellingPlanEdge",
+    "nodes": "SellingPlan",
+    "pageInfo": "PageInfo"
+  },
+  "implementsNode": false
+};
+
+const SellingPlanEdge = {
+  "name": "SellingPlanEdge",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "cursor": "String",
+    "node": "SellingPlan"
+  },
+  "implementsNode": false
+};
+
+const SellingPlanFixedAmountPriceAdjustment = {
+  "name": "SellingPlanFixedAmountPriceAdjustment",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "adjustmentAmount": "MoneyV2"
+  },
+  "implementsNode": false
+};
+
+const SellingPlanFixedPriceAdjustment = {
+  "name": "SellingPlanFixedPriceAdjustment",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "price": "MoneyV2"
+  },
+  "implementsNode": false
+};
+
+const SellingPlanGroup = {
+  "name": "SellingPlanGroup",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "appName": "String",
+    "name": "String",
+    "options": "SellingPlanGroupOption",
+    "sellingPlans": "SellingPlanConnection"
+  },
+  "implementsNode": false
+};
+
+const SellingPlanGroupConnection = {
+  "name": "SellingPlanGroupConnection",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "edges": "SellingPlanGroupEdge",
+    "nodes": "SellingPlanGroup",
+    "pageInfo": "PageInfo"
+  },
+  "implementsNode": false
+};
+
+const SellingPlanGroupEdge = {
+  "name": "SellingPlanGroupEdge",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "cursor": "String",
+    "node": "SellingPlanGroup"
+  },
+  "implementsNode": false
+};
+
+const SellingPlanGroupOption = {
+  "name": "SellingPlanGroupOption",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "name": "String",
+    "values": "String"
+  },
+  "implementsNode": false
+};
+
+const SellingPlanOption = {
+  "name": "SellingPlanOption",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "name": "String",
+    "value": "String"
+  },
+  "implementsNode": false
+};
+
+const SellingPlanPercentagePriceAdjustment = {
+  "name": "SellingPlanPercentagePriceAdjustment",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "adjustmentPercentage": "Int"
+  },
+  "implementsNode": false
+};
+
+const SellingPlanPriceAdjustment = {
+  "name": "SellingPlanPriceAdjustment",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "adjustmentValue": "SellingPlanPriceAdjustmentValue",
+    "orderCount": "Int"
+  },
+  "implementsNode": false
+};
+
+const SellingPlanPriceAdjustmentValue = {
+  "name": "SellingPlanPriceAdjustmentValue",
+  "kind": "UNION"
+};
+
+const ShippingRate = {
+  "name": "ShippingRate",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "handle": "String",
+    "price": "MoneyV2",
+    "priceV2": "MoneyV2",
+    "title": "String"
+  },
+  "implementsNode": false
+};
+
+const Shop = {
+  "name": "Shop",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "brand": "Brand",
+    "description": "String",
+    "id": "ID",
+    "metafield": "Metafield",
+    "metafields": "Metafield",
+    "moneyFormat": "String",
+    "name": "String",
+    "paymentSettings": "PaymentSettings",
+    "primaryDomain": "Domain",
+    "privacyPolicy": "ShopPolicy",
+    "refundPolicy": "ShopPolicy",
+    "shippingPolicy": "ShopPolicy",
+    "shipsToCountries": "CountryCode",
+    "subscriptionPolicy": "ShopPolicyWithDefault",
+    "termsOfService": "ShopPolicy"
+  },
+  "implementsNode": true
+};
+
+const ShopPayWalletContentInput = {
+  "name": "ShopPayWalletContentInput",
+  "kind": "INPUT_OBJECT",
+  "inputFieldBaseTypes": {
+    "billingAddress": "MailingAddressInput",
+    "sessionToken": "String"
+  }
+};
+
+const ShopPolicy = {
+  "name": "ShopPolicy",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "body": "String",
+    "handle": "String",
+    "id": "ID",
+    "title": "String",
+    "url": "URL"
+  },
+  "implementsNode": true
+};
+
+const ShopPolicyWithDefault = {
+  "name": "ShopPolicyWithDefault",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "body": "String",
+    "handle": "String",
+    "id": "ID",
+    "title": "String",
+    "url": "URL"
+  },
+  "implementsNode": false
+};
+
+const StoreAvailability = {
+  "name": "StoreAvailability",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "available": "Boolean",
+    "location": "Location",
+    "pickUpTime": "String",
+    "quantityAvailable": "Int"
+  },
+  "implementsNode": false
+};
+
+const StoreAvailabilityConnection = {
+  "name": "StoreAvailabilityConnection",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "edges": "StoreAvailabilityEdge",
+    "nodes": "StoreAvailability",
+    "pageInfo": "PageInfo"
+  },
+  "implementsNode": false
+};
+
+const StoreAvailabilityEdge = {
+  "name": "StoreAvailabilityEdge",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "cursor": "String",
+    "node": "StoreAvailability"
+  },
+  "implementsNode": false
+};
+
+const String = {
+  "name": "String",
+  "kind": "SCALAR"
+};
+
+const StringConnection = {
+  "name": "StringConnection",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "edges": "StringEdge",
+    "pageInfo": "PageInfo"
+  },
+  "implementsNode": false
+};
+
+const StringEdge = {
+  "name": "StringEdge",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "cursor": "String",
+    "node": "String"
+  },
+  "implementsNode": false
+};
+
+const SubmissionError = {
+  "name": "SubmissionError",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "code": "SubmissionErrorCode",
+    "message": "String"
+  },
+  "implementsNode": false
+};
+
+const SubmissionErrorCode = {
+  "name": "SubmissionErrorCode",
+  "kind": "ENUM"
+};
+
+const SubmitAlreadyAccepted = {
+  "name": "SubmitAlreadyAccepted",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "attemptId": "String"
+  },
+  "implementsNode": false
+};
+
+const SubmitFailed = {
+  "name": "SubmitFailed",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "checkoutUrl": "URL",
+    "errors": "SubmissionError"
+  },
+  "implementsNode": false
+};
+
+const SubmitSuccess = {
+  "name": "SubmitSuccess",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "attemptId": "String"
+  },
+  "implementsNode": false
+};
+
+const SubmitThrottled = {
+  "name": "SubmitThrottled",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "pollAfter": "DateTime"
+  },
+  "implementsNode": false
+};
+
+const Swatch = {
+  "name": "Swatch",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "color": "Color",
+    "image": "MediaImage"
+  },
+  "implementsNode": false
+};
+
+const TokenizedPaymentInputV3 = {
+  "name": "TokenizedPaymentInputV3",
+  "kind": "INPUT_OBJECT",
+  "inputFieldBaseTypes": {
+    "paymentAmount": "MoneyInput",
+    "idempotencyKey": "String",
+    "billingAddress": "MailingAddressInput",
+    "paymentData": "String",
+    "test": "Boolean",
+    "identifier": "String",
+    "type": "PaymentTokenType"
+  }
+};
+
+const Trackable = {
+  "name": "Trackable",
+  "kind": "INTERFACE",
+  "fieldBaseTypes": {
+    "trackingParameters": "String"
+  },
+  "possibleTypes": ["Article", "Collection", "Page", "Product", "SearchQuerySuggestion"]
+};
+
+const Transaction = {
+  "name": "Transaction",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "amount": "MoneyV2",
+    "amountV2": "MoneyV2",
+    "kind": "TransactionKind",
+    "status": "TransactionStatus",
+    "statusV2": "TransactionStatus",
+    "test": "Boolean"
+  },
+  "implementsNode": false
+};
+
+const TransactionKind = {
+  "name": "TransactionKind",
+  "kind": "ENUM"
+};
+
+const TransactionStatus = {
+  "name": "TransactionStatus",
+  "kind": "ENUM"
+};
+
+const URL = {
+  "name": "URL",
+  "kind": "SCALAR"
+};
+
+const UnitPriceMeasurement = {
+  "name": "UnitPriceMeasurement",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "measuredType": "UnitPriceMeasurementMeasuredType",
+    "quantityUnit": "UnitPriceMeasurementMeasuredUnit",
+    "quantityValue": "Float",
+    "referenceUnit": "UnitPriceMeasurementMeasuredUnit",
+    "referenceValue": "Int"
+  },
+  "implementsNode": false
+};
+
+const UnitPriceMeasurementMeasuredType = {
+  "name": "UnitPriceMeasurementMeasuredType",
+  "kind": "ENUM"
+};
+
+const UnitPriceMeasurementMeasuredUnit = {
+  "name": "UnitPriceMeasurementMeasuredUnit",
+  "kind": "ENUM"
+};
+
+const UnitSystem = {
+  "name": "UnitSystem",
+  "kind": "ENUM"
+};
+
+const UnsignedInt64 = {
+  "name": "UnsignedInt64",
+  "kind": "SCALAR"
+};
+
+const UrlRedirect = {
+  "name": "UrlRedirect",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "id": "ID",
+    "path": "String",
+    "target": "String"
+  },
+  "implementsNode": true
+};
+
+const UrlRedirectConnection = {
+  "name": "UrlRedirectConnection",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "edges": "UrlRedirectEdge",
+    "nodes": "UrlRedirect",
+    "pageInfo": "PageInfo"
+  },
+  "implementsNode": false
+};
+
+const UrlRedirectEdge = {
+  "name": "UrlRedirectEdge",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "cursor": "String",
+    "node": "UrlRedirect"
+  },
+  "implementsNode": false
+};
+
+const UserError = {
+  "name": "UserError",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "field": "String",
+    "message": "String"
+  },
+  "implementsNode": false
+};
+
+const VariantOptionFilter = {
+  "name": "VariantOptionFilter",
+  "kind": "INPUT_OBJECT",
+  "inputFieldBaseTypes": {
+    "name": "String",
+    "value": "String"
+  }
+};
+
+const Video = {
+  "name": "Video",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "alt": "String",
+    "id": "ID",
+    "mediaContentType": "MediaContentType",
+    "presentation": "MediaPresentation",
+    "previewImage": "Image",
+    "sources": "VideoSource"
+  },
+  "implementsNode": true
+};
+
+const VideoSource = {
+  "name": "VideoSource",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "format": "String",
+    "height": "Int",
+    "mimeType": "String",
+    "url": "String",
+    "width": "Int"
+  },
+  "implementsNode": false
+};
+
+const WeightUnit = {
+  "name": "WeightUnit",
+  "kind": "ENUM"
+};
+
+const __Directive = {
+  "name": "__Directive",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "args": "__InputValue",
+    "description": "String",
+    "isRepeatable": "Boolean",
+    "locations": "__DirectiveLocation",
+    "name": "String",
+    "onField": "Boolean",
+    "onFragment": "Boolean",
+    "onOperation": "Boolean"
+  },
+  "implementsNode": false
+};
+
+const __DirectiveLocation = {
+  "name": "__DirectiveLocation",
+  "kind": "ENUM"
+};
+
+const __EnumValue = {
+  "name": "__EnumValue",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "deprecationReason": "String",
+    "description": "String",
+    "isDeprecated": "Boolean",
+    "isPrivatelyDocumented": "Boolean",
+    "name": "String"
+  },
+  "implementsNode": false
+};
+
+const __Field = {
+  "name": "__Field",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "args": "__InputValue",
+    "deprecationReason": "String",
+    "description": "String",
+    "inContextAnnotations": "InContextAnnotation",
+    "isDeprecated": "Boolean",
+    "isPrivatelyDocumented": "Boolean",
+    "name": "String",
+    "requiredAccess": "String",
+    "tokenRequired": "Boolean",
+    "type": "__Type"
+  },
+  "implementsNode": false
+};
+
+const __InputValue = {
+  "name": "__InputValue",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "defaultValue": "String",
+    "deprecationReason": "String",
+    "description": "String",
+    "isDeprecated": "Boolean",
+    "maxInputSize": "Int",
+    "name": "String",
+    "type": "__Type"
+  },
+  "implementsNode": false
+};
+
+const __Schema = {
+  "name": "__Schema",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "description": "String",
+    "directives": "__Directive",
+    "mutationType": "__Type",
+    "queryType": "__Type",
+    "subscriptionType": "__Type",
+    "types": "__Type"
+  },
+  "implementsNode": false
+};
+
+const __Type = {
+  "name": "__Type",
+  "kind": "OBJECT",
+  "fieldBaseTypes": {
+    "description": "String",
+    "enumValues": "__EnumValue",
+    "fields": "__Field",
+    "inputFields": "__InputValue",
+    "interfaces": "__Type",
+    "isOneOf": "Boolean",
+    "isPrivatelyDocumented": "Boolean",
+    "kind": "__TypeKind",
+    "name": "String",
+    "ofType": "__Type",
+    "possibleTypes": "__Type",
+    "requiredAccess": "String",
+    "specifiedByURL": "String",
+    "tokenRequired": "Boolean"
+  },
+  "implementsNode": false
+};
+
+const __TypeKind = {
+  "name": "__TypeKind",
+  "kind": "ENUM"
+};
+
+const Schema = {
+  types: {}
+};
+Schema.types["ApiVersion"] = ApiVersion;
+Schema.types["ApplePayWalletContentInput"] = ApplePayWalletContentInput;
+Schema.types["ApplePayWalletHeaderInput"] = ApplePayWalletHeaderInput;
+Schema.types["AppliedGiftCard"] = AppliedGiftCard;
+Schema.types["Article"] = Article;
+Schema.types["ArticleAuthor"] = ArticleAuthor;
+Schema.types["ArticleConnection"] = ArticleConnection;
+Schema.types["ArticleEdge"] = ArticleEdge;
+Schema.types["ArticleSortKeys"] = ArticleSortKeys;
+Schema.types["Attribute"] = Attribute;
+Schema.types["AttributeInput"] = AttributeInput;
+Schema.types["AutomaticDiscountApplication"] = AutomaticDiscountApplication;
+Schema.types["AvailableShippingRates"] = AvailableShippingRates;
+Schema.types["BaseCartLine"] = BaseCartLine;
+Schema.types["BaseCartLineConnection"] = BaseCartLineConnection;
+Schema.types["BaseCartLineEdge"] = BaseCartLineEdge;
+Schema.types["Blog"] = Blog;
+Schema.types["BlogConnection"] = BlogConnection;
+Schema.types["BlogEdge"] = BlogEdge;
+Schema.types["BlogSortKeys"] = BlogSortKeys;
+Schema.types["Boolean"] = Boolean;
+Schema.types["Brand"] = Brand;
+Schema.types["BrandColorGroup"] = BrandColorGroup;
+Schema.types["BrandColors"] = BrandColors;
+Schema.types["BuyerInput"] = BuyerInput;
+Schema.types["CardBrand"] = CardBrand;
+Schema.types["Cart"] = Cart;
+Schema.types["CartAttributesUpdatePayload"] = CartAttributesUpdatePayload;
+Schema.types["CartAutomaticDiscountAllocation"] = CartAutomaticDiscountAllocation;
+Schema.types["CartBuyerIdentity"] = CartBuyerIdentity;
+Schema.types["CartBuyerIdentityInput"] = CartBuyerIdentityInput;
+Schema.types["CartBuyerIdentityUpdatePayload"] = CartBuyerIdentityUpdatePayload;
+Schema.types["CartCardSource"] = CartCardSource;
+Schema.types["CartCodeDiscountAllocation"] = CartCodeDiscountAllocation;
+Schema.types["CartCompletionAction"] = CartCompletionAction;
+Schema.types["CartCompletionActionRequired"] = CartCompletionActionRequired;
+Schema.types["CartCompletionAttemptResult"] = CartCompletionAttemptResult;
+Schema.types["CartCompletionFailed"] = CartCompletionFailed;
+Schema.types["CartCompletionProcessing"] = CartCompletionProcessing;
+Schema.types["CartCompletionSuccess"] = CartCompletionSuccess;
+Schema.types["CartCost"] = CartCost;
+Schema.types["CartCreatePayload"] = CartCreatePayload;
+Schema.types["CartCustomDiscountAllocation"] = CartCustomDiscountAllocation;
+Schema.types["CartDeliveryCoordinatesPreference"] = CartDeliveryCoordinatesPreference;
+Schema.types["CartDeliveryCoordinatesPreferenceInput"] = CartDeliveryCoordinatesPreferenceInput;
+Schema.types["CartDeliveryGroup"] = CartDeliveryGroup;
+Schema.types["CartDeliveryGroupConnection"] = CartDeliveryGroupConnection;
+Schema.types["CartDeliveryGroupEdge"] = CartDeliveryGroupEdge;
+Schema.types["CartDeliveryGroupType"] = CartDeliveryGroupType;
+Schema.types["CartDeliveryOption"] = CartDeliveryOption;
+Schema.types["CartDeliveryPreference"] = CartDeliveryPreference;
+Schema.types["CartDeliveryPreferenceInput"] = CartDeliveryPreferenceInput;
+Schema.types["CartDirectPaymentMethodInput"] = CartDirectPaymentMethodInput;
+Schema.types["CartDiscountAllocation"] = CartDiscountAllocation;
+Schema.types["CartDiscountCode"] = CartDiscountCode;
+Schema.types["CartDiscountCodesUpdatePayload"] = CartDiscountCodesUpdatePayload;
+Schema.types["CartErrorCode"] = CartErrorCode;
+Schema.types["CartEstimatedCost"] = CartEstimatedCost;
+Schema.types["CartFreePaymentMethodInput"] = CartFreePaymentMethodInput;
+Schema.types["CartInput"] = CartInput;
+Schema.types["CartInputMetafieldInput"] = CartInputMetafieldInput;
+Schema.types["CartLine"] = CartLine;
+Schema.types["CartLineCost"] = CartLineCost;
+Schema.types["CartLineEstimatedCost"] = CartLineEstimatedCost;
+Schema.types["CartLineInput"] = CartLineInput;
+Schema.types["CartLineUpdateInput"] = CartLineUpdateInput;
+Schema.types["CartLinesAddPayload"] = CartLinesAddPayload;
+Schema.types["CartLinesRemovePayload"] = CartLinesRemovePayload;
+Schema.types["CartLinesUpdatePayload"] = CartLinesUpdatePayload;
+Schema.types["CartMetafieldDeleteInput"] = CartMetafieldDeleteInput;
+Schema.types["CartMetafieldDeletePayload"] = CartMetafieldDeletePayload;
+Schema.types["CartMetafieldsSetInput"] = CartMetafieldsSetInput;
+Schema.types["CartMetafieldsSetPayload"] = CartMetafieldsSetPayload;
+Schema.types["CartNoteUpdatePayload"] = CartNoteUpdatePayload;
+Schema.types["CartPaymentInput"] = CartPaymentInput;
+Schema.types["CartPaymentUpdatePayload"] = CartPaymentUpdatePayload;
+Schema.types["CartPreferences"] = CartPreferences;
+Schema.types["CartPreferencesInput"] = CartPreferencesInput;
+Schema.types["CartSelectedDeliveryOptionInput"] = CartSelectedDeliveryOptionInput;
+Schema.types["CartSelectedDeliveryOptionsUpdatePayload"] = CartSelectedDeliveryOptionsUpdatePayload;
+Schema.types["CartSubmitForCompletionPayload"] = CartSubmitForCompletionPayload;
+Schema.types["CartSubmitForCompletionResult"] = CartSubmitForCompletionResult;
+Schema.types["CartUserError"] = CartUserError;
+Schema.types["CartWalletPaymentMethodInput"] = CartWalletPaymentMethodInput;
+Schema.types["Checkout"] = Checkout;
+Schema.types["CheckoutAttributesUpdateV2Input"] = CheckoutAttributesUpdateV2Input;
+Schema.types["CheckoutAttributesUpdateV2Payload"] = CheckoutAttributesUpdateV2Payload;
+Schema.types["CheckoutBuyerIdentity"] = CheckoutBuyerIdentity;
+Schema.types["CheckoutBuyerIdentityInput"] = CheckoutBuyerIdentityInput;
+Schema.types["CheckoutCompleteFreePayload"] = CheckoutCompleteFreePayload;
+Schema.types["CheckoutCompleteWithCreditCardV2Payload"] = CheckoutCompleteWithCreditCardV2Payload;
+Schema.types["CheckoutCompleteWithTokenizedPaymentV3Payload"] = CheckoutCompleteWithTokenizedPaymentV3Payload;
+Schema.types["CheckoutCreateInput"] = CheckoutCreateInput;
+Schema.types["CheckoutCreatePayload"] = CheckoutCreatePayload;
+Schema.types["CheckoutCustomerAssociateV2Payload"] = CheckoutCustomerAssociateV2Payload;
+Schema.types["CheckoutCustomerDisassociateV2Payload"] = CheckoutCustomerDisassociateV2Payload;
+Schema.types["CheckoutDiscountCodeApplyV2Payload"] = CheckoutDiscountCodeApplyV2Payload;
+Schema.types["CheckoutDiscountCodeRemovePayload"] = CheckoutDiscountCodeRemovePayload;
+Schema.types["CheckoutEmailUpdateV2Payload"] = CheckoutEmailUpdateV2Payload;
+Schema.types["CheckoutErrorCode"] = CheckoutErrorCode;
+Schema.types["CheckoutGiftCardRemoveV2Payload"] = CheckoutGiftCardRemoveV2Payload;
+Schema.types["CheckoutGiftCardsAppendPayload"] = CheckoutGiftCardsAppendPayload;
+Schema.types["CheckoutLineItem"] = CheckoutLineItem;
+Schema.types["CheckoutLineItemConnection"] = CheckoutLineItemConnection;
+Schema.types["CheckoutLineItemEdge"] = CheckoutLineItemEdge;
+Schema.types["CheckoutLineItemInput"] = CheckoutLineItemInput;
+Schema.types["CheckoutLineItemUpdateInput"] = CheckoutLineItemUpdateInput;
+Schema.types["CheckoutLineItemsAddPayload"] = CheckoutLineItemsAddPayload;
+Schema.types["CheckoutLineItemsRemovePayload"] = CheckoutLineItemsRemovePayload;
+Schema.types["CheckoutLineItemsReplacePayload"] = CheckoutLineItemsReplacePayload;
+Schema.types["CheckoutLineItemsUpdatePayload"] = CheckoutLineItemsUpdatePayload;
+Schema.types["CheckoutShippingAddressUpdateV2Payload"] = CheckoutShippingAddressUpdateV2Payload;
+Schema.types["CheckoutShippingLineUpdatePayload"] = CheckoutShippingLineUpdatePayload;
+Schema.types["CheckoutUserError"] = CheckoutUserError;
+Schema.types["Collection"] = Collection;
+Schema.types["CollectionConnection"] = CollectionConnection;
+Schema.types["CollectionEdge"] = CollectionEdge;
+Schema.types["CollectionSortKeys"] = CollectionSortKeys;
+Schema.types["Color"] = Color;
+Schema.types["Comment"] = Comment;
+Schema.types["CommentAuthor"] = CommentAuthor;
+Schema.types["CommentConnection"] = CommentConnection;
+Schema.types["CommentEdge"] = CommentEdge;
+Schema.types["Company"] = Company;
+Schema.types["CompanyContact"] = CompanyContact;
+Schema.types["CompanyLocation"] = CompanyLocation;
+Schema.types["CompletePaymentChallenge"] = CompletePaymentChallenge;
+Schema.types["CompletionError"] = CompletionError;
+Schema.types["CompletionErrorCode"] = CompletionErrorCode;
+Schema.types["ComponentizableCartLine"] = ComponentizableCartLine;
+Schema.types["Country"] = Country;
+Schema.types["CountryCode"] = CountryCode;
+Schema.types["CreditCard"] = CreditCard;
+Schema.types["CreditCardPaymentInputV2"] = CreditCardPaymentInputV2;
+Schema.types["CropRegion"] = CropRegion;
+Schema.types["Currency"] = Currency;
+Schema.types["CurrencyCode"] = CurrencyCode;
+Schema.types["Customer"] = Customer;
+Schema.types["CustomerAccessToken"] = CustomerAccessToken;
+Schema.types["CustomerAccessTokenCreateInput"] = CustomerAccessTokenCreateInput;
+Schema.types["CustomerAccessTokenCreatePayload"] = CustomerAccessTokenCreatePayload;
+Schema.types["CustomerAccessTokenCreateWithMultipassPayload"] = CustomerAccessTokenCreateWithMultipassPayload;
+Schema.types["CustomerAccessTokenDeletePayload"] = CustomerAccessTokenDeletePayload;
+Schema.types["CustomerAccessTokenRenewPayload"] = CustomerAccessTokenRenewPayload;
+Schema.types["CustomerActivateByUrlPayload"] = CustomerActivateByUrlPayload;
+Schema.types["CustomerActivateInput"] = CustomerActivateInput;
+Schema.types["CustomerActivatePayload"] = CustomerActivatePayload;
+Schema.types["CustomerAddressCreatePayload"] = CustomerAddressCreatePayload;
+Schema.types["CustomerAddressDeletePayload"] = CustomerAddressDeletePayload;
+Schema.types["CustomerAddressUpdatePayload"] = CustomerAddressUpdatePayload;
+Schema.types["CustomerCreateInput"] = CustomerCreateInput;
+Schema.types["CustomerCreatePayload"] = CustomerCreatePayload;
+Schema.types["CustomerDefaultAddressUpdatePayload"] = CustomerDefaultAddressUpdatePayload;
+Schema.types["CustomerErrorCode"] = CustomerErrorCode;
+Schema.types["CustomerRecoverPayload"] = CustomerRecoverPayload;
+Schema.types["CustomerResetByUrlPayload"] = CustomerResetByUrlPayload;
+Schema.types["CustomerResetInput"] = CustomerResetInput;
+Schema.types["CustomerResetPayload"] = CustomerResetPayload;
+Schema.types["CustomerUpdateInput"] = CustomerUpdateInput;
+Schema.types["CustomerUpdatePayload"] = CustomerUpdatePayload;
+Schema.types["CustomerUserError"] = CustomerUserError;
+Schema.types["DateTime"] = DateTime;
+Schema.types["Decimal"] = Decimal;
+Schema.types["DeliveryAddress"] = DeliveryAddress;
+Schema.types["DeliveryAddressInput"] = DeliveryAddressInput;
+Schema.types["DeliveryAddressValidationStrategy"] = DeliveryAddressValidationStrategy;
+Schema.types["DeliveryMethodType"] = DeliveryMethodType;
+Schema.types["DigitalWallet"] = DigitalWallet;
+Schema.types["DiscountAllocation"] = DiscountAllocation;
+Schema.types["DiscountApplication"] = DiscountApplication;
+Schema.types["DiscountApplicationAllocationMethod"] = DiscountApplicationAllocationMethod;
+Schema.types["DiscountApplicationConnection"] = DiscountApplicationConnection;
+Schema.types["DiscountApplicationEdge"] = DiscountApplicationEdge;
+Schema.types["DiscountApplicationTargetSelection"] = DiscountApplicationTargetSelection;
+Schema.types["DiscountApplicationTargetType"] = DiscountApplicationTargetType;
+Schema.types["DiscountCodeApplication"] = DiscountCodeApplication;
+Schema.types["DisplayableError"] = DisplayableError;
+Schema.types["Domain"] = Domain;
+Schema.types["ExternalVideo"] = ExternalVideo;
+Schema.types["Filter"] = Filter;
+Schema.types["FilterPresentation"] = FilterPresentation;
+Schema.types["FilterType"] = FilterType;
+Schema.types["FilterValue"] = FilterValue;
+Schema.types["Float"] = Float;
+Schema.types["Fulfillment"] = Fulfillment;
+Schema.types["FulfillmentLineItem"] = FulfillmentLineItem;
+Schema.types["FulfillmentLineItemConnection"] = FulfillmentLineItemConnection;
+Schema.types["FulfillmentLineItemEdge"] = FulfillmentLineItemEdge;
+Schema.types["FulfillmentTrackingInfo"] = FulfillmentTrackingInfo;
+Schema.types["GenericFile"] = GenericFile;
+Schema.types["GeoCoordinateInput"] = GeoCoordinateInput;
+Schema.types["HTML"] = HTML;
+Schema.types["HasMetafields"] = HasMetafields;
+Schema.types["HasMetafieldsIdentifier"] = HasMetafieldsIdentifier;
+Schema.types["ID"] = ID;
+Schema.types["Image"] = Image;
+Schema.types["ImageConnection"] = ImageConnection;
+Schema.types["ImageContentType"] = ImageContentType;
+Schema.types["ImageEdge"] = ImageEdge;
+Schema.types["ImageTransformInput"] = ImageTransformInput;
+Schema.types["InContextAnnotation"] = InContextAnnotation;
+Schema.types["InContextAnnotationType"] = InContextAnnotationType;
+Schema.types["Int"] = Int;
+Schema.types["JSON"] = JSON;
+Schema.types["Language"] = Language;
+Schema.types["LanguageCode"] = LanguageCode;
+Schema.types["Localization"] = Localization;
+Schema.types["Location"] = Location;
+Schema.types["LocationAddress"] = LocationAddress;
+Schema.types["LocationConnection"] = LocationConnection;
+Schema.types["LocationEdge"] = LocationEdge;
+Schema.types["LocationSortKeys"] = LocationSortKeys;
+Schema.types["MailingAddress"] = MailingAddress;
+Schema.types["MailingAddressConnection"] = MailingAddressConnection;
+Schema.types["MailingAddressEdge"] = MailingAddressEdge;
+Schema.types["MailingAddressInput"] = MailingAddressInput;
+Schema.types["ManualDiscountApplication"] = ManualDiscountApplication;
+Schema.types["Market"] = Market;
+Schema.types["Media"] = Media;
+Schema.types["MediaConnection"] = MediaConnection;
+Schema.types["MediaContentType"] = MediaContentType;
+Schema.types["MediaEdge"] = MediaEdge;
+Schema.types["MediaHost"] = MediaHost;
+Schema.types["MediaImage"] = MediaImage;
+Schema.types["MediaPresentation"] = MediaPresentation;
+Schema.types["MediaPresentationFormat"] = MediaPresentationFormat;
+Schema.types["Menu"] = Menu;
+Schema.types["MenuItem"] = MenuItem;
+Schema.types["MenuItemResource"] = MenuItemResource;
+Schema.types["MenuItemType"] = MenuItemType;
+Schema.types["Merchandise"] = Merchandise;
+Schema.types["Metafield"] = Metafield;
+Schema.types["MetafieldDeleteErrorCode"] = MetafieldDeleteErrorCode;
+Schema.types["MetafieldDeleteUserError"] = MetafieldDeleteUserError;
+Schema.types["MetafieldFilter"] = MetafieldFilter;
+Schema.types["MetafieldParentResource"] = MetafieldParentResource;
+Schema.types["MetafieldReference"] = MetafieldReference;
+Schema.types["MetafieldReferenceConnection"] = MetafieldReferenceConnection;
+Schema.types["MetafieldReferenceEdge"] = MetafieldReferenceEdge;
+Schema.types["MetafieldsSetUserError"] = MetafieldsSetUserError;
+Schema.types["MetafieldsSetUserErrorCode"] = MetafieldsSetUserErrorCode;
+Schema.types["Metaobject"] = Metaobject;
+Schema.types["MetaobjectConnection"] = MetaobjectConnection;
+Schema.types["MetaobjectEdge"] = MetaobjectEdge;
+Schema.types["MetaobjectField"] = MetaobjectField;
+Schema.types["MetaobjectHandleInput"] = MetaobjectHandleInput;
+Schema.types["MetaobjectSEO"] = MetaobjectSEO;
+Schema.types["Model3d"] = Model3d;
+Schema.types["Model3dSource"] = Model3dSource;
+Schema.types["MoneyInput"] = MoneyInput;
+Schema.types["MoneyV2"] = MoneyV2;
+Schema.types["Mutation"] = Mutation;
+Schema.types["Node"] = Node;
+Schema.types["OnlineStorePublishable"] = OnlineStorePublishable;
+Schema.types["Order"] = Order;
+Schema.types["OrderCancelReason"] = OrderCancelReason;
+Schema.types["OrderConnection"] = OrderConnection;
+Schema.types["OrderEdge"] = OrderEdge;
+Schema.types["OrderFinancialStatus"] = OrderFinancialStatus;
+Schema.types["OrderFulfillmentStatus"] = OrderFulfillmentStatus;
+Schema.types["OrderLineItem"] = OrderLineItem;
+Schema.types["OrderLineItemConnection"] = OrderLineItemConnection;
+Schema.types["OrderLineItemEdge"] = OrderLineItemEdge;
+Schema.types["OrderSortKeys"] = OrderSortKeys;
+Schema.types["Page"] = Page;
+Schema.types["PageConnection"] = PageConnection;
+Schema.types["PageEdge"] = PageEdge;
+Schema.types["PageInfo"] = PageInfo;
+Schema.types["PageSortKeys"] = PageSortKeys;
+Schema.types["Payment"] = Payment;
+Schema.types["PaymentSettings"] = PaymentSettings;
+Schema.types["PaymentTokenType"] = PaymentTokenType;
+Schema.types["PredictiveSearchLimitScope"] = PredictiveSearchLimitScope;
+Schema.types["PredictiveSearchResult"] = PredictiveSearchResult;
+Schema.types["PredictiveSearchType"] = PredictiveSearchType;
+Schema.types["PreferenceDeliveryMethodType"] = PreferenceDeliveryMethodType;
+Schema.types["PriceRangeFilter"] = PriceRangeFilter;
+Schema.types["PricingPercentageValue"] = PricingPercentageValue;
+Schema.types["PricingValue"] = PricingValue;
+Schema.types["Product"] = Product;
+Schema.types["ProductCollectionSortKeys"] = ProductCollectionSortKeys;
+Schema.types["ProductConnection"] = ProductConnection;
+Schema.types["ProductEdge"] = ProductEdge;
+Schema.types["ProductFilter"] = ProductFilter;
+Schema.types["ProductImageSortKeys"] = ProductImageSortKeys;
+Schema.types["ProductMediaSortKeys"] = ProductMediaSortKeys;
+Schema.types["ProductOption"] = ProductOption;
+Schema.types["ProductPriceRange"] = ProductPriceRange;
+Schema.types["ProductRecommendationIntent"] = ProductRecommendationIntent;
+Schema.types["ProductSortKeys"] = ProductSortKeys;
+Schema.types["ProductVariant"] = ProductVariant;
+Schema.types["ProductVariantConnection"] = ProductVariantConnection;
+Schema.types["ProductVariantEdge"] = ProductVariantEdge;
+Schema.types["ProductVariantSortKeys"] = ProductVariantSortKeys;
+Schema.types["PurchasingCompany"] = PurchasingCompany;
+Schema.types["QuantityPriceBreak"] = QuantityPriceBreak;
+Schema.types["QuantityPriceBreakConnection"] = QuantityPriceBreakConnection;
+Schema.types["QuantityPriceBreakEdge"] = QuantityPriceBreakEdge;
+Schema.types["QuantityRule"] = QuantityRule;
+Schema.types["QueryRoot"] = QueryRoot;
+Schema.types["SEO"] = SEO;
+Schema.types["ScriptDiscountApplication"] = ScriptDiscountApplication;
+Schema.types["SearchPrefixQueryType"] = SearchPrefixQueryType;
+Schema.types["SearchQuerySuggestion"] = SearchQuerySuggestion;
+Schema.types["SearchResultItem"] = SearchResultItem;
+Schema.types["SearchResultItemConnection"] = SearchResultItemConnection;
+Schema.types["SearchResultItemEdge"] = SearchResultItemEdge;
+Schema.types["SearchSortKeys"] = SearchSortKeys;
+Schema.types["SearchType"] = SearchType;
+Schema.types["SearchUnavailableProductsType"] = SearchUnavailableProductsType;
+Schema.types["SearchableField"] = SearchableField;
+Schema.types["SelectedOption"] = SelectedOption;
+Schema.types["SelectedOptionInput"] = SelectedOptionInput;
+Schema.types["SellingPlan"] = SellingPlan;
+Schema.types["SellingPlanAllocation"] = SellingPlanAllocation;
+Schema.types["SellingPlanAllocationConnection"] = SellingPlanAllocationConnection;
+Schema.types["SellingPlanAllocationEdge"] = SellingPlanAllocationEdge;
+Schema.types["SellingPlanAllocationPriceAdjustment"] = SellingPlanAllocationPriceAdjustment;
+Schema.types["SellingPlanCheckoutCharge"] = SellingPlanCheckoutCharge;
+Schema.types["SellingPlanCheckoutChargePercentageValue"] = SellingPlanCheckoutChargePercentageValue;
+Schema.types["SellingPlanCheckoutChargeType"] = SellingPlanCheckoutChargeType;
+Schema.types["SellingPlanCheckoutChargeValue"] = SellingPlanCheckoutChargeValue;
+Schema.types["SellingPlanConnection"] = SellingPlanConnection;
+Schema.types["SellingPlanEdge"] = SellingPlanEdge;
+Schema.types["SellingPlanFixedAmountPriceAdjustment"] = SellingPlanFixedAmountPriceAdjustment;
+Schema.types["SellingPlanFixedPriceAdjustment"] = SellingPlanFixedPriceAdjustment;
+Schema.types["SellingPlanGroup"] = SellingPlanGroup;
+Schema.types["SellingPlanGroupConnection"] = SellingPlanGroupConnection;
+Schema.types["SellingPlanGroupEdge"] = SellingPlanGroupEdge;
+Schema.types["SellingPlanGroupOption"] = SellingPlanGroupOption;
+Schema.types["SellingPlanOption"] = SellingPlanOption;
+Schema.types["SellingPlanPercentagePriceAdjustment"] = SellingPlanPercentagePriceAdjustment;
+Schema.types["SellingPlanPriceAdjustment"] = SellingPlanPriceAdjustment;
+Schema.types["SellingPlanPriceAdjustmentValue"] = SellingPlanPriceAdjustmentValue;
+Schema.types["ShippingRate"] = ShippingRate;
+Schema.types["Shop"] = Shop;
+Schema.types["ShopPayWalletContentInput"] = ShopPayWalletContentInput;
+Schema.types["ShopPolicy"] = ShopPolicy;
+Schema.types["ShopPolicyWithDefault"] = ShopPolicyWithDefault;
+Schema.types["StoreAvailability"] = StoreAvailability;
+Schema.types["StoreAvailabilityConnection"] = StoreAvailabilityConnection;
+Schema.types["StoreAvailabilityEdge"] = StoreAvailabilityEdge;
+Schema.types["String"] = String;
+Schema.types["StringConnection"] = StringConnection;
+Schema.types["StringEdge"] = StringEdge;
+Schema.types["SubmissionError"] = SubmissionError;
+Schema.types["SubmissionErrorCode"] = SubmissionErrorCode;
+Schema.types["SubmitAlreadyAccepted"] = SubmitAlreadyAccepted;
+Schema.types["SubmitFailed"] = SubmitFailed;
+Schema.types["SubmitSuccess"] = SubmitSuccess;
+Schema.types["SubmitThrottled"] = SubmitThrottled;
+Schema.types["Swatch"] = Swatch;
+Schema.types["TokenizedPaymentInputV3"] = TokenizedPaymentInputV3;
+Schema.types["Trackable"] = Trackable;
+Schema.types["Transaction"] = Transaction;
+Schema.types["TransactionKind"] = TransactionKind;
+Schema.types["TransactionStatus"] = TransactionStatus;
+Schema.types["URL"] = URL;
+Schema.types["UnitPriceMeasurement"] = UnitPriceMeasurement;
+Schema.types["UnitPriceMeasurementMeasuredType"] = UnitPriceMeasurementMeasuredType;
+Schema.types["UnitPriceMeasurementMeasuredUnit"] = UnitPriceMeasurementMeasuredUnit;
+Schema.types["UnitSystem"] = UnitSystem;
+Schema.types["UnsignedInt64"] = UnsignedInt64;
+Schema.types["UrlRedirect"] = UrlRedirect;
+Schema.types["UrlRedirectConnection"] = UrlRedirectConnection;
+Schema.types["UrlRedirectEdge"] = UrlRedirectEdge;
+Schema.types["UserError"] = UserError;
+Schema.types["VariantOptionFilter"] = VariantOptionFilter;
+Schema.types["Video"] = Video;
+Schema.types["VideoSource"] = VideoSource;
+Schema.types["WeightUnit"] = WeightUnit;
+Schema.types["__Directive"] = __Directive;
+Schema.types["__DirectiveLocation"] = __DirectiveLocation;
+Schema.types["__EnumValue"] = __EnumValue;
+Schema.types["__Field"] = __Field;
+Schema.types["__InputValue"] = __InputValue;
+Schema.types["__Schema"] = __Schema;
+Schema.types["__Type"] = __Type;
+Schema.types["__TypeKind"] = __TypeKind;
+Schema.queryType = "QueryRoot";
+Schema.mutationType = "Mutation";
+Schema.subscriptionType = null;
+
+function recursivelyFreezeObject(structure) {
+  Object.getOwnPropertyNames(structure).forEach(key => {
+    const value = structure[key];
+    if (value && typeof value === 'object') {
+      recursivelyFreezeObject(value);
+    }
+  });
+  Object.freeze(structure);
+  return structure;
+}
+
+var schema = recursivelyFreezeObject(Schema);
+
+export default schema;
